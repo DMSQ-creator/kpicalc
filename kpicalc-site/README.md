@@ -17,7 +17,7 @@ SaaS 定价），每个配指南文字和 FAQ，
 
 ```
 kpicalc-site/
-├── index.html              首页（品牌 + 20 个工具矩阵）
+├── index.html              首页（品牌 + 20 个工具，分营销 / 金融 / 业务与 SaaS 三组，2026-11-30）
 ├── assets/
 │   ├── css/style.css       全站共用样式
 │   └── favicon.svg         站点图标（品牌蓝圆角 + 白色 K）
