@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Break-Even Calculator - Units and Revenue | KPICalc</title>
+  <meta name="description" content="Free break-even calculator: enter fixed costs, price and variable cost per unit to find your break-even point in units and revenue, plus units needed for a target profit.">
+  <link rel="stylesheet" href="../assets/css/style.css?v=5">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Break-Even Calculator",
+    "url": "https://kpicalc.com/break-even-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Calculate the break-even point in units and revenue from fixed costs, price per unit and variable cost per unit, with an optional target profit."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the break-even point?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The break-even point is the sales level where total revenue exactly covers total costs, so profit is zero. Sell one unit less and you make a loss. Sell one unit more and you make a profit." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is contribution margin?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Contribution margin per unit is the price per unit minus the variable cost per unit. It is the amount each sale contributes toward covering fixed costs and then toward profit. For example, a $50 price with a $30 variable cost gives a $20 contribution margin." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you calculate break-even units?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Divide fixed costs by the contribution margin per unit. For example, $10,000 of fixed costs divided by a $20 contribution margin gives a break-even point of 500 units. Multiply by the price to get break-even revenue: 500 units x $50 = $25,000." }
+      },
+      {
+        "@type": "Question",
+        "name": "What if my price is below my variable cost?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Then the contribution margin is zero or negative, and you never break even: every sale loses money or adds nothing toward fixed costs. Raise the price, cut the variable cost, or both, until the price is above the variable cost per unit." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does break-even include taxes or one-off costs?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Only what you put in the inputs. Include one-off costs such as setup fees in fixed costs if they apply to the period you are measuring. The calculator does not add taxes, loan interest or other costs on its own." }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4800945095334481"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="../">KPI<span>Calc</span></a>
+      <nav class="nav">
+        <a href="../">Tools</a>
+        <a href="../benchmarks/">Benchmarks</a>
+        <a href="../about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap-narrow article">
+    <p class="breadcrumb"><a href="../">Tools</a> &rsaquo; Break-Even Calculator</p>
+    <h1>Break-Even Calculator</h1>
+    <p class="lede">Enter your fixed costs, price and variable cost per unit. Find out how many units you must sell to break even, and what that means in revenue.</p>
+
+    <section class="calc" aria-label="Break-even calculator">
+      <div class="field">
+        <label for="fixed">Fixed costs <span class="hint">- rent, salaries and other costs that do not change with sales</span></label>
+        <div class="input-prefix"><span>$</span><input id="fixed" type="number" min="0" step="any" placeholder="10,000" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="price">Price per unit</label>
+        <div class="input-prefix"><span>$</span><input id="price" type="number" min="0" step="any" placeholder="50" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="variable">Variable cost per unit <span class="hint">- materials, packaging and other per-unit costs</span></label>
+        <div class="input-prefix"><span>$</span><input id="variable" type="number" min="0" step="any" placeholder="30" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="target">Target profit <span class="hint">- optional; units needed to reach this profit</span></label>
+        <div class="input-prefix"><span>$</span><input id="target" type="number" min="0" step="any" placeholder="5,000" inputmode="decimal"></div>
+      </div>
+      <button class="btn" id="calcBtn">Calculate Break-Even</button>
+      <p class="result-note" id="errorMsg" hidden></p>
+      <div class="results" id="results" hidden>
+        <div class="result-box"><div class="k">Contribution margin per unit</div><div class="v" id="rMargin">–</div></div>
+        <div class="result-box"><div class="k">Break-even units</div><div class="v" id="rUnits">–</div></div>
+        <div class="result-box"><div class="k">Break-even revenue</div><div class="v" id="rRevenue">–</div></div>
+        <div class="result-box"><div class="k">Units for target profit</div><div class="v" id="rTargetUnits">–</div></div>
+      </div>
+      <p class="result-note" id="resultNote" hidden></p>
+    </section>
+
+    <!-- AdSense slot 1 (enable after approval): in-article, below the tool -->
+    <!--
+    <div class="ad-slot">Advertisement</div>
+    -->
+
+    <h2>What break-even means</h2>
+    <p>The break-even point is the sales level where total revenue exactly covers total costs. Sell one unit less and you make a loss. Sell one unit more and you make a profit. Every business has one, and knowing it turns a vague sales target into a concrete number of units.</p>
+
+    <h2>The formulas</h2>
+    <div class="formula">Contribution margin per unit = Price per unit − Variable cost per unit</div>
+    <div class="formula">Break-even units = Fixed costs / Contribution margin per unit</div>
+    <div class="formula">Break-even revenue = Break-even units x Price per unit</div>
+    <div class="formula">Units for target profit = (Fixed costs + Target profit) / Contribution margin per unit</div>
+    <p>Fixed costs are the costs that stay the same whatever you sell, such as rent. Variable costs grow with each unit sold, such as materials. Each sale first covers its own variable cost, then the leftover margin chips away at fixed costs.</p>
+
+    <h2>Worked example</h2>
+    <p>Take a product with $10,000 of fixed costs as an example, a price of $50 per unit, and a variable cost of $30 per unit. Contribution margin is $50 − $30 = $20 per unit. Break-even units are $10,000 / $20 = 500 units. Break-even revenue is 500 x $50 = $25,000. With a target profit of $5,000, the units needed are ($10,000 + $5,000) / $20 = 750 units.</p>
+
+    <h2>What the result does not cover</h2>
+    <p>The calculation assumes fixed costs stay fixed and each unit costs the same to make. In practice, bulk discounts, price changes and step costs such as hiring extra staff can move the break-even point. Treat the result as a planning baseline and rerun it when costs or prices change.</p>
+
+    <h2>Related tools</h2>
+    <p>Try these next: <a href="../profit-margin-calculator/">Profit Margin Calculator</a>, <a href="../roi-calculator/">ROI Calculator</a>, <a href="../cac-calculator/">CAC Calculator</a>, <a href="../debt-payoff-calculator/">Debt Payoff Calculator</a>, <a href="../salary-converter/">Salary Converter</a>.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>What is the break-even point?</summary>
+        <p>The break-even point is the sales level where total revenue exactly covers total costs, so profit is zero. Sell one unit less and you make a loss. Sell one unit more and you make a profit.</p>
+      </details>
+      <details>
+        <summary>What is contribution margin?</summary>
+        <p>Contribution margin per unit is the price per unit minus the variable cost per unit. It is the amount each sale contributes toward covering fixed costs and then toward profit. For example, a $50 price with a $30 variable cost gives a $20 contribution margin.</p>
+      </details>
+      <details>
+        <summary>How do you calculate break-even units?</summary>
+        <p>Divide fixed costs by the contribution margin per unit. For example, $10,000 of fixed costs divided by a $20 contribution margin gives a break-even point of 500 units. Multiply by the price to get break-even revenue: 500 units x $50 = $25,000.</p>
+      </details>
+      <details>
+        <summary>What if my price is below my variable cost?</summary>
+        <p>Then the contribution margin is zero or negative, and you never break even: every sale loses money or adds nothing toward fixed costs. Raise the price, cut the variable cost, or both, until the price is above the variable cost per unit.</p>
+      </details>
+      <details>
+        <summary>Does break-even include taxes or one-off costs?</summary>
+        <p>Only what you put in the inputs. Include one-off costs such as setup fees in fixed costs if they apply to the period you are measuring. The calculator does not add taxes, loan interest or other costs on its own.</p>
+      </details>
+    </div>
+
+    <!-- AdSense slot 2 (enable after approval): bottom of article -->
+    <!--
+    <div class="ad-slot">Advertisement</div>
+    -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong style="color:var(--ink)">KPICalc</strong> - free marketing calculators.</div>
+      <nav>
+        <a href="../">Tools</a>
+        <a href="../about/">About</a>
+        <a href="../privacy/">Privacy</a>
+      </nav>
+    </div>
+    <p class="disclaimer">KPICalc provides general educational tools only. Results are estimates for planning purposes and are not financial, investment or business advice.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('calcBtn');
+      function fmtMoney(n) {
+        return (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+      }
+      function fmtUnits(n) {
+        return Math.ceil(n).toLocaleString('en-US') + (Math.ceil(n) === 1 ? ' unit' : ' units');
+      }
+      btn.addEventListener('click', function () {
+        var errorEl = document.getElementById('errorMsg');
+        errorEl.hidden = true;
+        var fixed = parseFloat(document.getElementById('fixed').value);
+        var price = parseFloat(document.getElementById('price').value);
+        var variable = parseFloat(document.getElementById('variable').value);
+        var targetRaw = document.getElementById('target').value;
+        var target = parseFloat(targetRaw);
+        if (isNaN(fixed) || fixed < 0) {
+          errorEl.textContent = 'Please enter fixed costs of 0 or higher.';
+          errorEl.hidden = false;
+          document.getElementById('results').hidden = true;
+          document.getElementById('resultNote').hidden = true;
+          return;
+        }
+        if (isNaN(price) || price <= 0) {
+          errorEl.textContent = 'Please enter a price per unit greater than 0.';
+          errorEl.hidden = false;
+          document.getElementById('results').hidden = true;
+          document.getElementById('resultNote').hidden = true;
+          return;
+        }
+        if (isNaN(variable) || variable < 0) {
+          errorEl.textContent = 'Please enter a variable cost per unit of 0 or higher.';
+          errorEl.hidden = false;
+          document.getElementById('results').hidden = true;
+          document.getElementById('resultNote').hidden = true;
+          return;
+        }
+        if (targetRaw !== '' && (isNaN(target) || target < 0)) {
+          errorEl.textContent = 'The target profit must be 0 or higher.';
+          errorEl.hidden = false;
+          document.getElementById('results').hidden = true;
+          document.getElementById('resultNote').hidden = true;
+          return;
+        }
+        var margin = price - variable;
+        if (margin <= 0) {
+          errorEl.textContent = 'The price per unit must be higher than the variable cost per unit, or you never break even.';
+          errorEl.hidden = false;
+          document.getElementById('results').hidden = true;
+          document.getElementById('resultNote').hidden = true;
+          return;
+        }
+        var beUnits = fixed / margin;
+        var beRevenue = beUnits * price;
+        document.getElementById('rMargin').textContent = fmtMoney(margin);
+        document.getElementById('rUnits').textContent = fmtUnits(beUnits);
+        document.getElementById('rRevenue').textContent = fmtMoney(beRevenue);
+        var note = document.getElementById('resultNote');
+        if (targetRaw !== '' && !isNaN(target)) {
+          var targetUnits = (fixed + target) / margin;
+          document.getElementById('rTargetUnits').textContent = fmtUnits(targetUnits);
+          note.textContent = 'To reach a profit of ' + fmtMoney(target) + ', sell ' + fmtUnits(targetUnits) + '.';
+        } else {
+          document.getElementById('rTargetUnits').textContent = '–';
+          note.textContent = 'Enter a target profit to see how many units you need to reach it.';
+        }
+        note.hidden = false;
+        document.getElementById('results').hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

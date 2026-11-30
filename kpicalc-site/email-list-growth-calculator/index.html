@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email List Growth Calculator: 12-Month Subscriber Projection | KPICalc</title>
+  <meta name="description" content="Free email list growth calculator: enter subscribers, monthly signups and churn to project your list size in 12 months, net growth and months to double. Includes formula, example and FAQs.">
+  <link rel="stylesheet" href="../assets/css/style.css?v=5">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Email List Growth Calculator",
+    "url": "https://kpicalc.com/email-list-growth-calculator/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Project email list size over 12 months from current subscribers, monthly signups and monthly churn, with net growth and months to double."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is monthly churn for an email list?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Monthly churn is the share of your list that leaves in a month, through unsubscribes, spam complaints and bounced addresses that must be removed. If 100 of 5,000 subscribers leave in a month, monthly churn is 2%. It is the main force working against signups." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does list growth slow down even when signups stay steady?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Churn is a percentage, so the number of people leaving grows as the list grows, while a fixed number of signups stays fixed. A list of 5,000 at 2% churn loses 100 people a month; a list of 50,000 at the same rate loses 1,000. Growth slows until signups equal churn, and the list then stops growing." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I lower email list churn?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Set the right expectation at signup, so people join for the content they actually get. Send on a steady schedule, keep topics close to what subscribers signed up for, and let people change frequency or topics instead of only offering unsubscribe. Clean out addresses that bounce repeatedly." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which matters more for growth: new subscribers or churn?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Both feed the same equation, and the balance decides the outcome. Monthly change is new subscribers minus churned subscribers, so a small cut in churn helps as much as the same number of extra signups. Churn also compounds: a lower churn rate raises the ceiling where the list stops growing, which is new subscribers divided by the churn rate." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the churn figure include unsubscribes and bounces?",
+        "acceptedAnswer": { "@type": "Answer", "text": "It should include everyone who leaves the active list: unsubscribes, spam complaints, and hard bounces you remove. Soft bounces that deliver later are not churn. If your email tool reports these separately, add them together and divide by the list size at the start of the month." }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4800945095334481"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="../">KPI<span>Calc</span></a>
+      <nav class="nav">
+        <a href="../">Tools</a>
+        <a href="../benchmarks/">Benchmarks</a>
+        <a href="../about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap-narrow article">
+    <p class="breadcrumb"><a href="../">Tools</a> &rsaquo; Email List Growth Calculator</p>
+    <h1>Email List Growth Calculator</h1>
+    <p class="lede">Enter your subscribers, monthly signups and monthly churn to see where your email list stands in 12 months, and how long it would take to double.</p>
+
+    <section class="calc" aria-label="Email list growth calculator">
+      <div class="field">
+        <label for="subs">Current subscribers</label>
+        <input id="subs" type="number" min="0" step="any" placeholder="5000" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="newSubs">New subscribers per month</label>
+        <input id="newSubs" type="number" min="0" step="any" placeholder="300" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="churn">Monthly churn <span class="hint">: percent of the list that leaves each month, 0 to 100</span></label>
+        <div class="input-prefix"><span>%</span><input id="churn" type="number" min="0" max="100" step="any" placeholder="2" inputmode="decimal"></div>
+      </div>
+      <button class="btn" id="calcBtn">Project growth</button>
+      <p class="result-note" id="calcError" hidden style="color:#e5484d"></p>
+      <div class="results" id="results" hidden>
+        <div class="result-box"><div class="k">Subscribers after 12 months</div><div class="v" id="rEnd">–</div></div>
+        <div class="result-box"><div class="k">Net growth in 12 months</div><div class="v" id="rNet">–</div></div>
+        <div class="result-box"><div class="k">Months to double</div><div class="v" id="rDouble">–</div></div>
+      </div>
+      <p class="result-note" id="resultNote" hidden></p>
+    </section>
+
+    <!-- AdSense slot 1 (enable after approval): in-article, below the tool -->
+    <!--
+    <div class="ad-slot">Advertisement</div>
+    -->
+
+    <h2>How email list growth works</h2>
+    <p>An email list grows by signups and shrinks by churn. Each month, a percentage of the current list leaves, and new subscribers join. The calculator repeats that step twelve times: subscribers times one minus the churn rate, plus new subscribers, month after month.</p>
+    <div class="formula">Next month = Current subscribers × (1 − Monthly churn %) + New subscribers</div>
+    <p><strong>Example.</strong> A list of 5,000 subscribers gains 300 new subscribers a month with 2% monthly churn. After 12 months it reaches about <strong>7,150 subscribers</strong>, a net gain of about <strong>2,150</strong>. At those same rates it would take about <strong>35 months</strong> to double to 10,000. These are illustrative figures from the formula above, not a forecast of any real list.</p>
+
+    <h2>Why growth slows as the list gets bigger</h2>
+    <p>Churn is a percentage, so the number of people leaving grows with the list while a fixed signup count stays fixed. At 2% churn, a list of 5,000 loses 100 people a month, but a list of 50,000 loses 1,000. That is why steady signups produce slower and slower growth, and why a list eventually levels off where signups equal churn. The ceiling is simple: divide monthly signups by the churn rate. With 300 signups a month and 2% churn, the list stops growing near 15,000 subscribers. To raise the ceiling, either win more signups each month or cut the churn rate.</p>
+
+    <h2>What to do with the projection</h2>
+    <p>Use the 12-month figure to plan content and campaigns: it tells you roughly how many people you will reach, and whether signup work or retention work matters more right now. If the projection shows the list shrinking, the message is plain: churn is eating more subscribers than signups replace, so fix retention first. If the list doubles only after several years, the gap is a signup problem, and the fix is more places to join and a clearer reason to join. Re-run the numbers each quarter with fresh signup and churn figures, because both move as the list and the content change.</p>
+
+    <h2>Related calculators</h2>
+    <ul>
+      <li><a href="../email-benchmarks/">Email Benchmarks</a>: compare open and click rates with published benchmark reports.</li>
+      <li><a href="../saas-churn-calculator/">SaaS Churn Calculator</a>: the same churn logic applied to subscription customers and revenue.</li>
+      <li><a href="../ltv-cac-ratio/">LTV:CAC Ratio Calculator</a>: check whether a customer is worth more than the cost to win them.</li>
+      <li><a href="../cac-calculator/">CAC Calculator</a>: work out what each new subscriber or customer costs to win.</li>
+      <li><a href="../roi-calculator/">ROI Calculator</a>: see whether list building campaigns paid for themselves.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>What is monthly churn for an email list?</summary>
+        <p>Monthly churn is the share of your list that leaves in a month, through unsubscribes, spam complaints and bounced addresses that must be removed. If 100 of 5,000 subscribers leave in a month, monthly churn is 2%. It is the main force working against signups.</p>
+      </details>
+      <details>
+        <summary>Why does list growth slow down even when signups stay steady?</summary>
+        <p>Churn is a percentage, so the number of people leaving grows as the list grows, while a fixed number of signups stays fixed. A list of 5,000 at 2% churn loses 100 people a month; a list of 50,000 at the same rate loses 1,000. Growth slows until signups equal churn, and the list then stops growing.</p>
+      </details>
+      <details>
+        <summary>How do I lower email list churn?</summary>
+        <p>Set the right expectation at signup, so people join for the content they actually get. Send on a steady schedule, keep topics close to what subscribers signed up for, and let people change frequency or topics instead of only offering unsubscribe. Clean out addresses that bounce repeatedly.</p>
+      </details>
+      <details>
+        <summary>Which matters more for growth: new subscribers or churn?</summary>
+        <p>Both feed the same equation, and the balance decides the outcome. Monthly change is new subscribers minus churned subscribers, so a small cut in churn helps as much as the same number of extra signups. Churn also compounds: a lower churn rate raises the ceiling where the list stops growing, which is new subscribers divided by the churn rate.</p>
+      </details>
+      <details>
+        <summary>Does the churn figure include unsubscribes and bounces?</summary>
+        <p>It should include everyone who leaves the active list: unsubscribes, spam complaints, and hard bounces you remove. Soft bounces that deliver later are not churn. If your email tool reports these separately, add them together and divide by the list size at the start of the month.</p>
+      </details>
+    </div>
+
+    <!-- AdSense slot 2 (enable after approval): bottom of article -->
+    <!--
+    <div class="ad-slot">Advertisement</div>
+    -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong style="color:var(--ink)">KPICalc</strong>: free marketing calculators.</div>
+      <nav>
+        <a href="../">Tools</a>
+        <a href="../about/">About</a>
+        <a href="../privacy/">Privacy</a>
+      </nav>
+    </div>
+    <p class="disclaimer">KPICalc provides general educational tools only. Results are estimates for planning purposes and are not financial, investment or business advice.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('calcBtn');
+      function fmtNum(n) {
+        return Math.round(n).toLocaleString('en-US');
+      }
+      btn.addEventListener('click', function () {
+        var subs = parseFloat(document.getElementById('subs').value);
+        var added = parseFloat(document.getElementById('newSubs').value);
+        var churn = parseFloat(document.getElementById('churn').value);
+        var err = document.getElementById('calcError');
+        if (isNaN(subs) || isNaN(added) || isNaN(churn) || subs <= 0 || added < 0 || churn < 0 || churn > 100) {
+          err.textContent = 'Please enter current subscribers greater than 0, new subscribers of 0 or more, and a churn rate between 0 and 100.';
+          err.hidden = false;
+          document.getElementById('results').hidden = true;
+          document.getElementById('resultNote').hidden = true;
+          return;
+        }
+        err.hidden = true;
+        var rate = churn / 100;
+        var s = subs;
+        for (var m = 0; m < 12; m++) {
+          s = s * (1 - rate) + added;
+        }
+        var net = s - subs;
+        var rEnd = document.getElementById('rEnd');
+        var rNet = document.getElementById('rNet');
+        var rDouble = document.getElementById('rDouble');
+        rEnd.textContent = fmtNum(s);
+        rNet.textContent = (net < 0 ? '−' : '+') + fmtNum(Math.abs(net));
+        rNet.classList.remove('pos', 'neg');
+        if (net > 0) rNet.classList.add('pos');
+        if (net < 0) rNet.classList.add('neg');
+        var note = document.getElementById('resultNote');
+        var d = subs;
+        var months = -1;
+        for (var i = 1; i <= 1200; i++) {
+          d = d * (1 - rate) + added;
+          if (d >= subs * 2) { months = i; break; }
+        }
+        if (months === -1) {
+          rDouble.textContent = '–';
+          note.textContent = 'At the current rates the list is shrinking or levelling off, so it does not double. Raise monthly signups or lower churn to change that.';
+        } else {
+          rDouble.textContent = months + (months === 1 ? ' month' : ' months');
+          note.textContent = 'Projection assumes the same signup and churn rates every month. Real lists change as content, signup sources and seasons change.';
+        }
+        note.hidden = false;
+        document.getElementById('results').hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

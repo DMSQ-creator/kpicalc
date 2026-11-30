@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discount &amp; Pricing Calculator: Sale Price, Savings and Margin Pricing | KPICalc</title>
+  <meta name="description" content="Free discount and pricing calculator: find sale prices and savings from a discount, set a selling price from cost and margin, and test a price increase. Includes formulas, examples and FAQs.">
+  <link rel="stylesheet" href="../assets/css/style.css?v=5">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Discount & Pricing Calculator",
+    "url": "https://kpicalc.com/discount-pricing-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Calculate sale prices and savings from a discount, set a selling price from cost and margin, and estimate the revenue effect of a price increase."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the difference between a discount and a margin?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A discount is a cut from the selling price: a $100 item at 20% off sells for $80. A margin is the share of the selling price kept as gross profit: a $100 selling price with a 40% margin leaves $40 after covering the $60 cost. Discounts reduce the price a customer pays; margin describes what the seller keeps." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I set a price from a target margin instead of a markup?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Use price = cost / (1 - margin). A markup adds a percentage to cost, while a margin is a percentage of the selling price, so the two give different answers. For a $60 cost and a 40% target margin, the selling price is $60 / (1 - 0.40) = $100. A 40% markup on the same cost would give only $84." }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if I raise prices and lose customers?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The price increase tool assumes volume stays the same, so treat its result as a best case. If higher prices cut volume, part of the gain disappears. A 10% price rise with a 10% volume drop leaves revenue roughly flat, and a larger volume drop turns the increase into a loss. Test small increases and watch volume before going further." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I stack two discounts, for example 20% off then 10% off?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes, but they do not add up. Discounts apply one after another to the reduced price. A $100 item at 20% off becomes $80, and a further 10% off takes it to $72. The total saving is $28, or 28%, not 30%." }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I discount or add value instead?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A discount is the fastest way to lift sales, but every point of discount comes straight out of margin. Adding value, such as a bundle, a longer warranty, or free shipping, can win the same sale while protecting the price. Discount when you need to move stock or win a price-sensitive buyer; add value when the buyer cares about the extras." }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4800945095334481"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="../">KPI<span>Calc</span></a>
+      <nav class="nav">
+        <a href="../">Tools</a>
+        <a href="../benchmarks/">Benchmarks</a>
+        <a href="../about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap-narrow article">
+    <p class="breadcrumb"><a href="../">Tools</a> &rsaquo; Discount &amp; Pricing Calculator</p>
+    <h1>Discount &amp; Pricing Calculator</h1>
+    <p class="lede">Three small pricing tools in one place: discount a price, set a price from cost and margin, and test what a price increase does to revenue.</p>
+
+    <section class="calc" aria-label="Discount and pricing calculator">
+      <h3 style="margin-top:0">1. Discount price</h3>
+      <div class="field">
+        <label for="origPrice">Original price</label>
+        <div class="input-prefix"><span>$</span><input id="origPrice" type="number" min="0" step="any" placeholder="100" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="discountPct">Discount <span class="hint">: percent off, 0 to 100</span></label>
+        <div class="input-prefix"><span>%</span><input id="discountPct" type="number" min="0" max="100" step="any" placeholder="20" inputmode="decimal"></div>
+      </div>
+      <button class="btn" id="calcDiscountBtn">Calculate sale price</button>
+      <p class="result-note" id="discountError" hidden style="color:#e5484d"></p>
+      <div class="results" id="discountResults" hidden>
+        <div class="result-box"><div class="k">Sale price</div><div class="v" id="rSalePrice">–</div></div>
+        <div class="result-box"><div class="k">You save</div><div class="v" id="rSavings">–</div></div>
+      </div>
+
+      <h3>2. Price from cost and margin</h3>
+      <div class="field">
+        <label for="unitCost">Cost per unit</label>
+        <div class="input-prefix"><span>$</span><input id="unitCost" type="number" min="0" step="any" placeholder="60" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="marginPct">Target margin <span class="hint">: percent of the selling price, 0 to less than 100</span></label>
+        <div class="input-prefix"><span>%</span><input id="marginPct" type="number" min="0" max="100" step="any" placeholder="40" inputmode="decimal"></div>
+      </div>
+      <button class="btn" id="calcMarginBtn">Calculate selling price</button>
+      <p class="result-note" id="marginError" hidden style="color:#e5484d"></p>
+      <div class="results" id="marginResults" hidden>
+        <div class="result-box"><div class="k">Selling price</div><div class="v" id="rSellPrice">–</div></div>
+        <div class="result-box"><div class="k">Gross profit per unit</div><div class="v" id="rUnitProfit">–</div></div>
+      </div>
+
+      <h3>3. Price increase and revenue</h3>
+      <div class="field">
+        <label for="curPrice">Current price</label>
+        <div class="input-prefix"><span>$</span><input id="curPrice" type="number" min="0" step="any" placeholder="50" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="monthlyVol">Monthly volume <span class="hint">: units sold per month</span></label>
+        <input id="monthlyVol" type="number" min="0" step="any" placeholder="200" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="increasePct">Price increase <span class="hint">: percent, 0 or more</span></label>
+        <div class="input-prefix"><span>%</span><input id="increasePct" type="number" min="0" step="any" placeholder="10" inputmode="decimal"></div>
+      </div>
+      <button class="btn" id="calcIncreaseBtn">Calculate revenue change</button>
+      <p class="result-note" id="increaseError" hidden style="color:#e5484d"></p>
+      <div class="results" id="increaseResults" hidden>
+        <div class="result-box"><div class="k">New price</div><div class="v" id="rNewPrice">–</div></div>
+        <div class="result-box"><div class="k">Revenue before</div><div class="v" id="rRevBefore">–</div></div>
+        <div class="result-box"><div class="k">Revenue after</div><div class="v" id="rRevAfter">–</div></div>
+        <div class="result-box"><div class="k">Revenue change</div><div class="v" id="rRevChange">–</div></div>
+      </div>
+      <p class="result-note" id="increaseNote" hidden>This assumes monthly volume stays the same after the price increase. If volume falls, the real revenue gain will be smaller.</p>
+    </section>
+
+    <!-- AdSense slot 1 (enable after approval): in-article, below the tool -->
+    <!--
+    <div class="ad-slot">Advertisement</div>
+    -->
+
+    <h2>How discounts work</h2>
+    <p>A discount takes a percentage off the original price. The sale price is the original price times one minus the discount, and the saving is the difference between the two.</p>
+    <div class="formula">Sale price = Original price × (1 − Discount %)</div>
+    <p><strong>Example.</strong> A $100 item at 20% off sells for $100 × (1 − 0.20) = <strong>$80</strong>, and the customer saves <strong>$20</strong>. Stacked discounts apply in turn to the reduced price, so 20% off then 10% off a $100 item ends at $72, not $70.</p>
+
+    <h2>How margin pricing works</h2>
+    <p>Margin is gross profit as a share of the selling price, not of the cost. That distinction matters: a 40% margin is not the same as a 40% markup. To hit a target margin, divide cost by one minus the margin.</p>
+    <div class="formula">Selling price = Cost ÷ (1 − Margin %)</div>
+    <p><strong>Example.</strong> A product costs $60 and you want a 40% margin. The selling price is $60 ÷ (1 − 0.40) = <strong>$100</strong>, which leaves $40 of gross profit per unit. A 40% markup on the same $60 cost would give only $84, and the margin on that price would be about 29%, not 40%.</p>
+
+    <h2>Testing a price increase</h2>
+    <p>Raising prices is the quickest way to grow revenue, because the extra money drops straight to gross profit if volume holds. The tool compares monthly revenue before and after the rise: current price times volume against the new price times the same volume. As a check, a $50 item selling 200 units a month brings in $10,000; a 10% rise to $55 brings in $11,000 if volume holds, a gain of $1,000 a month. The risk is volume: if the rise pushes buyers away, the gain shrinks or turns into a loss. Raise prices in small steps, watch volume for a few weeks, and only then decide whether to go further.</p>
+
+    <h2>Related calculators</h2>
+    <ul>
+      <li><a href="../profit-margin-calculator/">Profit Margin Calculator</a>: check margin and markup on prices you already charge.</li>
+      <li><a href="../roi-calculator/">ROI Calculator</a>: see whether a discount campaign paid for itself.</li>
+      <li><a href="../roas-calculator/">ROAS Calculator</a>: measure revenue per dollar of ad spend behind a promotion.</li>
+      <li><a href="../cac-calculator/">CAC Calculator</a>: work out what each new customer costs to win.</li>
+      <li><a href="../saas-pricing-calculator/">SaaS Pricing Calculator</a>: price seats and discounts for a subscription product.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>What is the difference between a discount and a margin?</summary>
+        <p>A discount is a cut from the selling price: a $100 item at 20% off sells for $80. A margin is the share of the selling price kept as gross profit: a $100 selling price with a 40% margin leaves $40 after covering the $60 cost. Discounts reduce the price a customer pays; margin describes what the seller keeps.</p>
+      </details>
+      <details>
+        <summary>How do I set a price from a target margin instead of a markup?</summary>
+        <p>Use price = cost / (1 - margin). A markup adds a percentage to cost, while a margin is a percentage of the selling price, so the two give different answers. For a $60 cost and a 40% target margin, the selling price is $60 / (1 - 0.40) = $100. A 40% markup on the same cost would give only $84.</p>
+      </details>
+      <details>
+        <summary>What happens if I raise prices and lose customers?</summary>
+        <p>The price increase tool assumes volume stays the same, so treat its result as a best case. If higher prices cut volume, part of the gain disappears. A 10% price rise with a 10% volume drop leaves revenue roughly flat, and a larger volume drop turns the increase into a loss. Test small increases and watch volume before going further.</p>
+      </details>
+      <details>
+        <summary>Can I stack two discounts, for example 20% off then 10% off?</summary>
+        <p>Yes, but they do not add up. Discounts apply one after another to the reduced price. A $100 item at 20% off becomes $80, and a further 10% off takes it to $72. The total saving is $28, or 28%, not 30%.</p>
+      </details>
+      <details>
+        <summary>Should I discount or add value instead?</summary>
+        <p>A discount is the fastest way to lift sales, but every point of discount comes straight out of margin. Adding value, such as a bundle, a longer warranty, or free shipping, can win the same sale while protecting the price. Discount when you need to move stock or win a price-sensitive buyer; add value when the buyer cares about the extras.</p>
+      </details>
+    </div>
+
+    <!-- AdSense slot 2 (enable after approval): bottom of article -->
+    <!--
+    <div class="ad-slot">Advertisement</div>
+    -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong style="color:var(--ink)">KPICalc</strong>: free marketing calculators.</div>
+      <nav>
+        <a href="../">Tools</a>
+        <a href="../about/">About</a>
+        <a href="../privacy/">Privacy</a>
+      </nav>
+    </div>
+    <p class="disclaimer">KPICalc provides general educational tools only. Results are estimates for planning purposes and are not financial, investment or business advice.</p>
+  </footer>
+
+  <script>
+    (function () {
+      function fmtMoney(n) {
+        return (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+      }
+      function showError(el, msg) {
+        el.textContent = msg;
+        el.hidden = false;
+      }
+      function hideError(el) { el.hidden = true; }
+      document.getElementById('calcDiscountBtn').addEventListener('click', function () {
+        var price = parseFloat(document.getElementById('origPrice').value);
+        var disc = parseFloat(document.getElementById('discountPct').value);
+        var err = document.getElementById('discountError');
+        if (isNaN(price) || isNaN(disc) || price <= 0 || disc < 0 || disc > 100) {
+          showError(err, 'Please enter an original price greater than 0 and a discount between 0 and 100.');
+          document.getElementById('discountResults').hidden = true;
+          return;
+        }
+        hideError(err);
+        var sale = price * (1 - disc / 100);
+        document.getElementById('rSalePrice').textContent = fmtMoney(sale);
+        document.getElementById('rSavings').textContent = fmtMoney(price - sale);
+        document.getElementById('discountResults').hidden = false;
+      });
+      document.getElementById('calcMarginBtn').addEventListener('click', function () {
+        var cost = parseFloat(document.getElementById('unitCost').value);
+        var margin = parseFloat(document.getElementById('marginPct').value);
+        var err = document.getElementById('marginError');
+        if (isNaN(cost) || isNaN(margin) || cost <= 0 || margin < 0 || margin >= 100) {
+          showError(err, 'Please enter a cost greater than 0 and a margin from 0 to less than 100.');
+          document.getElementById('marginResults').hidden = true;
+          return;
+        }
+        hideError(err);
+        var sell = cost / (1 - margin / 100);
+        document.getElementById('rSellPrice').textContent = fmtMoney(sell);
+        document.getElementById('rUnitProfit').textContent = fmtMoney(sell - cost);
+        document.getElementById('marginResults').hidden = false;
+      });
+      document.getElementById('calcIncreaseBtn').addEventListener('click', function () {
+        var price = parseFloat(document.getElementById('curPrice').value);
+        var vol = parseFloat(document.getElementById('monthlyVol').value);
+        var inc = parseFloat(document.getElementById('increasePct').value);
+        var err = document.getElementById('increaseError');
+        if (isNaN(price) || isNaN(vol) || isNaN(inc) || price <= 0 || vol <= 0 || inc < 0) {
+          showError(err, 'Please enter a current price greater than 0, a monthly volume greater than 0, and a price increase of 0 or more.');
+          document.getElementById('increaseResults').hidden = true;
+          document.getElementById('increaseNote').hidden = true;
+          return;
+        }
+        hideError(err);
+        var newPrice = price * (1 + inc / 100);
+        var before = price * vol;
+        var after = newPrice * vol;
+        var change = after - before;
+        var rChange = document.getElementById('rRevChange');
+        document.getElementById('rNewPrice').textContent = fmtMoney(newPrice);
+        document.getElementById('rRevBefore').textContent = fmtMoney(before);
+        document.getElementById('rRevAfter').textContent = fmtMoney(after);
+        rChange.textContent = (change < 0 ? '−$' : '+$') + Math.abs(change).toLocaleString('en-US', { maximumFractionDigits: 2 });
+        rChange.classList.remove('pos', 'neg');
+        if (change > 0) rChange.classList.add('pos');
+        if (change < 0) rChange.classList.add('neg');
+        document.getElementById('increaseResults').hidden = false;
+        document.getElementById('increaseNote').hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

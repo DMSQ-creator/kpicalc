@@ -1,8 +1,10 @@
 # KPICalc — 项目说明
 
 KPICalc（https://kpicalc.com）是一个免费的英文 B2B 营销计算器工具站：
-10 个交互式计算器（ROI、ROAS、A/B 显著性、CAC、UTM 生成器、LTV:CAC、
-邮件基准、CPM/CPC 互算、SaaS 流失/MRR、利润率），每个配指南文字和 FAQ，
+20 个交互式计算器（ROI、ROAS、A/B 显著性、CAC、UTM 生成器、LTV:CAC、
+邮件基准、CPM/CPC 互算、SaaS 流失/MRR、利润率、房贷、复利、退休储蓄、
+债务还清、薪资换算、盈亏平衡、折扣定价、邮件列表增长、广告预算、
+SaaS 定价），每个配指南文字和 FAQ，
 靠 Google AdSense 广告变现。
 
 ## 技术栈
@@ -15,7 +17,7 @@ KPICalc（https://kpicalc.com）是一个免费的英文 B2B 营销计算器工�
 
 ```
 kpicalc-site/
-├── index.html              首页（品牌 + 10 个工具矩阵）
+├── index.html              首页（品牌 + 20 个工具矩阵）
 ├── assets/
 │   ├── css/style.css       全站共用样式
 │   └── favicon.svg         站点图标（品牌蓝圆角 + 白色 K）
@@ -23,6 +25,16 @@ kpicalc-site/
 ├── roas-calculator/
 ├── ab-test-significance/
 ├── ...（其余 7 个工具同理）
+├── mortgage-calculator/    第二层 10 个新工具（2026-11-30 上线）
+├── compound-interest-calculator/
+├── retirement-calculator/
+├── debt-payoff-calculator/
+├── salary-converter/
+├── break-even-calculator/
+├── discount-pricing-calculator/
+├── email-list-growth-calculator/
+├── ad-budget-calculator/
+├── saas-pricing-calculator/
 ├── about/                  关于页
 ├── privacy/                隐私政策（含 cookie/广告披露、联系邮箱）
 ├── README.md               本文件（项目说明）
@@ -110,4 +122,10 @@ python3 ~/workspace/kpicalc-tools/add_weekly_entry.py \
 ## 路线图
 
 - 第一批 10 个工具：已全部上线
-- 第二层（待定）：金融计算器系列（房贷、复利、退休、税务），等第一批跑顺、拿到搜索权重后再铺
+- 第二层（金融计算器系列）：已于 2026-11-30 建成上线，共 10 个工具——
+  房贷（mortgage-calculator）、复利（compound-interest-calculator）、
+  退休储蓄（retirement-calculator）、债务还清（debt-payoff-calculator）、
+  薪资换算（salary-converter）、盈亏平衡（break-even-calculator）、
+  折扣定价（discount-pricing-calculator）、邮件列表增长
+  （email-list-growth-calculator）、广告预算（ad-budget-calculator）、
+  SaaS 定价（saas-pricing-calculator）

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debt Payoff Calculator - Snowball vs Avalanche | KPICalc</title>
+  <meta name="description" content="Free debt payoff calculator: compare the snowball and avalanche methods. Enter up to 3 debts, their APRs and an extra monthly payment to see months to debt-free and total interest for each method.">
+  <link rel="stylesheet" href="../assets/css/style.css?v=5">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Debt Payoff Calculator",
+    "url": "https://kpicalc.com/debt-payoff-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Compare the debt snowball and debt avalanche payoff methods. Enter up to 3 debts with balances, APRs and minimum payments, plus an extra monthly payment, to see months to debt-free and total interest for each method."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the debt snowball method?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The snowball method targets the debt with the smallest balance first. You pay the minimum on every debt, put all extra money toward the smallest balance, and when it is paid off you move the extra money to the next smallest balance. The payoff order is smallest balance to largest." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the debt avalanche method?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The avalanche method targets the debt with the highest interest rate (APR) first. You pay the minimum on every debt, put all extra money toward the highest APR, and when it is paid off you move the extra money to the next highest APR. The payoff order is highest rate to lowest." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which method pays less interest, snowball or avalanche?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The avalanche method usually pays less total interest, because it clears the most expensive debt first. In the worked example on this page, the avalanche costs $1,829 in interest over 24 months, while the snowball costs $2,388 over 28 months. The gap depends on how far apart the interest rates are." }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if my minimum payment does not cover the interest?",
+        "acceptedAnswer": { "@type": "Answer", "text": "If a minimum payment is smaller than the monthly interest on that debt, the balance grows instead of shrinking, and the debt is never paid off. This calculator flags that case and asks you to raise the payment. In real life, contact the lender about a hardship plan or a lower rate before the balance grows." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the calculator include fees or changing interest rates?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The calculator assumes a fixed APR, fixed minimum payments and no new charges or fees on any debt. Real credit cards can change rates, charge late fees and raise minimums. Treat the results as a planning estimate, not a promise of exact payoff dates." }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4800945095334481"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="../">KPI<span>Calc</span></a>
+      <nav class="nav">
+        <a href="../">Tools</a>
+        <a href="../benchmarks/">Benchmarks</a>
+        <a href="../about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap-narrow article">
+    <p class="breadcrumb"><a href="../">Tools</a> &rsaquo; Debt Payoff Calculator</p>
+    <h1>Debt Payoff Calculator</h1>
+    <p class="lede">Enter up to 3 debts and an extra monthly payment. See how long the snowball and avalanche methods take, and how much interest each one costs.</p>
+
+    <section class="calc" aria-label="Debt payoff calculator">
+      <h3>Debt 1</h3>
+      <div class="field">
+        <label for="bal1">Balance</label>
+        <div class="input-prefix"><span>$</span><input id="bal1" type="number" min="0" step="any" placeholder="5,000" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="apr1">APR <span class="hint">- annual interest rate, %</span></label>
+        <input id="apr1" type="number" min="0" step="any" placeholder="24">
+      </div>
+      <div class="field">
+        <label for="min1">Minimum monthly payment</label>
+        <div class="input-prefix"><span>$</span><input id="min1" type="number" min="0" step="any" placeholder="150" inputmode="decimal"></div>
+      </div>
+      <h3>Debt 2 <span class="hint">- optional</span></h3>
+      <div class="field">
+        <label for="bal2">Balance</label>
+        <div class="input-prefix"><span>$</span><input id="bal2" type="number" min="0" step="any" placeholder="3,000" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="apr2">APR <span class="hint">- annual interest rate, %</span></label>
+        <input id="apr2" type="number" min="0" step="any" placeholder="18">
+      </div>
+      <div class="field">
+        <label for="min2">Minimum monthly payment</label>
+        <div class="input-prefix"><span>$</span><input id="min2" type="number" min="0" step="any" placeholder="100" inputmode="decimal"></div>
+      </div>
+      <h3>Debt 3 <span class="hint">- optional</span></h3>
+      <div class="field">
+        <label for="bal3">Balance</label>
+        <div class="input-prefix"><span>$</span><input id="bal3" type="number" min="0" step="any" placeholder="1,000" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="apr3">APR <span class="hint">- annual interest rate, %</span></label>
+        <input id="apr3" type="number" min="0" step="any" placeholder="12">
+      </div>
+      <div class="field">
+        <label for="min3">Minimum monthly payment</label>
+        <div class="input-prefix"><span>$</span><input id="min3" type="number" min="0" step="any" placeholder="50" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="extra">Extra monthly payment <span class="hint">- on top of all minimums, optional</span></label>
+        <div class="input-prefix"><span>$</span><input id="extra" type="number" min="0" step="any" placeholder="200" inputmode="decimal"></div>
+      </div>
+      <button class="btn" id="calcBtn">Calculate Payoff Plan</button>
+      <p class="result-note" id="errorMsg" hidden></p>
+      <div class="results" id="results" hidden>
+        <div class="result-box"><div class="k">Snowball: months to debt-free</div><div class="v" id="rSnowMonths">–</div></div>
+        <div class="result-box"><div class="k">Snowball: total interest</div><div class="v" id="rSnowInt">–</div></div>
+        <div class="result-box"><div class="k">Avalanche: months to debt-free</div><div class="v" id="rAvalMonths">–</div></div>
+        <div class="result-box"><div class="k">Avalanche: total interest</div><div class="v" id="rAvalInt">–</div></div>
+      </div>
+      <p class="result-note" id="snowNote" hidden></p>
+      <p class="result-note" id="avalNote" hidden></p>
+    </section>
+
+    <!-- AdSense slot 1 (enable after approval): in-article, below the tool -->
+    <!--
+    <div class="ad-slot">Advertisement</div>
+    -->
+
+    <h2>Snowball vs avalanche: how they work</h2>
+    <p>Both methods follow the same routine. You pay the minimum on every debt each month, then you put all your extra money toward one target debt. When that debt is paid off, the extra money moves to the next target. The only difference is the order. The snowball method targets the smallest balance first. The avalanche method targets the highest interest rate first.</p>
+    <div class="formula">Monthly interest = Balance x APR / 12</div>
+    <p>Interest is charged on the balance each month. A $5,000 balance at 24% APR adds about $100 of interest in a month, so a $150 minimum payment only cuts $50 from the balance. This is why extra payments matter: they go straight to principal on the target debt.</p>
+
+    <h2>Worked example</h2>
+    <p>Take three example debts: $5,000 at 24% APR with a $150 minimum, $3,000 at 18% with a $100 minimum, and $1,000 at 12% with a $50 minimum. Add an extra $200 per month. The snowball method pays off the $1,000 debt first, then the $3,000 debt, then the $5,000 debt. It takes 28 months and total interest is $2,388. The avalanche method pays off the $5,000 debt first, then the $1,000 debt, then the $3,000 debt. It takes 24 months and total interest is $1,829. The avalanche saves about $559 of interest and finishes 4 months sooner in this example.</p>
+
+    <h2>Which method fits you</h2>
+    <p>The avalanche costs less in interest in most cases, because the most expensive debt is cleared first. The snowball clears a whole debt sooner, which some people find easier to stick with. The best method is the one you keep following until the last balance hits zero. Either way, raising the extra payment shortens the payoff time and cuts total interest.</p>
+
+    <h2>Related tools</h2>
+    <p>Try these next: <a href="../roi-calculator/">ROI Calculator</a>, <a href="../profit-margin-calculator/">Profit Margin Calculator</a>, <a href="../salary-converter/">Salary Converter</a>, <a href="../break-even-calculator/">Break-Even Calculator</a>, <a href="../cac-calculator/">CAC Calculator</a>.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>What is the debt snowball method?</summary>
+        <p>The snowball method targets the debt with the smallest balance first. You pay the minimum on every debt, put all extra money toward the smallest balance, and when it is paid off you move the extra money to the next smallest balance. The payoff order is smallest balance to largest.</p>
+      </details>
+      <details>
+        <summary>What is the debt avalanche method?</summary>
+        <p>The avalanche method targets the debt with the highest interest rate (APR) first. You pay the minimum on every debt, put all extra money toward the highest APR, and when it is paid off you move the extra money to the next highest APR. The payoff order is highest rate to lowest.</p>
+      </details>
+      <details>
+        <summary>Which method pays less interest, snowball or avalanche?</summary>
+        <p>The avalanche method usually pays less total interest, because it clears the most expensive debt first. In the worked example on this page, the avalanche costs $1,829 in interest over 24 months, while the snowball costs $2,388 over 28 months. The gap depends on how far apart the interest rates are.</p>
+      </details>
+      <details>
+        <summary>What happens if my minimum payment does not cover the interest?</summary>
+        <p>If a minimum payment is smaller than the monthly interest on that debt, the balance grows instead of shrinking, and the debt is never paid off. This calculator flags that case and asks you to raise the payment. In real life, contact the lender about a hardship plan or a lower rate before the balance grows.</p>
+      </details>
+      <details>
+        <summary>Does the calculator include fees or changing interest rates?</summary>
+        <p>No. The calculator assumes a fixed APR, fixed minimum payments and no new charges or fees on any debt. Real credit cards can change rates, charge late fees and raise minimums. Treat the results as a planning estimate, not a promise of exact payoff dates.</p>
+      </details>
+    </div>
+
+    <!-- AdSense slot 2 (enable after approval): bottom of article -->
+    <!--
+    <div class="ad-slot">Advertisement</div>
+    -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong style="color:var(--ink)">KPICalc</strong> - free marketing calculators.</div>
+      <nav>
+        <a href="../">Tools</a>
+        <a href="../about/">About</a>
+        <a href="../privacy/">Privacy</a>
+      </nav>
+    </div>
+    <p class="disclaimer">KPICalc provides general educational tools only. Results are estimates for planning purposes and are not financial, investment or business advice.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('calcBtn');
+      function fmtMoney(n) {
+        return (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+      }
+      function showError(msg) {
+        var e = document.getElementById('errorMsg');
+        e.textContent = msg;
+        e.hidden = false;
+        document.getElementById('results').hidden = true;
+        document.getElementById('snowNote').hidden = true;
+        document.getElementById('avalNote').hidden = true;
+      }
+      function readDebt(n, label) {
+        var bal = parseFloat(document.getElementById('bal' + n).value);
+        var apr = parseFloat(document.getElementById('apr' + n).value);
+        var min = parseFloat(document.getElementById('min' + n).value);
+        if (isNaN(bal) || bal <= 0) return null;
+        if (isNaN(apr)) apr = 0;
+        if (apr < 0) return { error: 'APR for ' + label + ' must be 0 or higher.' };
+        if (isNaN(min) || min <= 0) return { error: 'Enter a minimum payment greater than 0 for ' + label + '.' };
+        return { balance: bal, apr: apr, min: min, label: label };
+      }
+      function simulate(debts, extra, method) {
+        var ds = debts.map(function (d) {
+          return { balance: d.balance, apr: d.apr, min: d.min, label: d.label };
+        });
+        var totalInterest = 0;
+        var months = 0;
+        var order = [];
+        while (ds.some(function (d) { return d.balance > 0.005; }) && months < 600) {
+          months++;
+          ds.forEach(function (d) {
+            if (d.balance > 0) {
+              var interest = d.balance * d.apr / 100 / 12;
+              d.balance += interest;
+              totalInterest += interest;
+            }
+          });
+          var targets = ds.filter(function (d) { return d.balance > 0; }).sort(function (a, b) {
+            return method === 'snowball' ? a.balance - b.balance : b.apr - a.apr;
+          });
+          ds.forEach(function (d) {
+            if (d.balance > 0) d.balance -= Math.min(d.min, d.balance);
+          });
+          var pool = extra;
+          for (var k = 0; k < targets.length; k++) {
+            if (pool <= 0) break;
+            var t = targets[k];
+            if (t.balance <= 0) continue;
+            var pay = Math.min(pool, t.balance);
+            t.balance -= pay;
+            pool -= pay;
+          }
+          ds.forEach(function (d) {
+            if (d.balance <= 0.005 && order.indexOf(d.label) === -1) order.push(d.label);
+          });
+        }
+        var done = !ds.some(function (d) { return d.balance > 0.005; });
+        return { months: months, totalInterest: totalInterest, order: order, done: done };
+      }
+      btn.addEventListener('click', function () {
+        document.getElementById('errorMsg').hidden = true;
+        var debts = [];
+        for (var n = 1; n <= 3; n++) {
+          var label = 'Debt ' + n;
+          var balRaw = document.getElementById('bal' + n).value;
+          if (balRaw === '' || parseFloat(balRaw) <= 0) {
+            if (balRaw !== '' && parseFloat(balRaw) < 0) {
+              showError('Balances must be 0 or higher. Leave a debt blank to skip it.');
+              return;
+            }
+            continue;
+          }
+          var d = readDebt(n, label);
+          if (d && d.error) { showError(d.error); return; }
+          if (d) debts.push(d);
+        }
+        if (debts.length === 0) {
+          showError('Please enter at least one debt with a balance greater than 0.');
+          return;
+        }
+        var extra = parseFloat(document.getElementById('extra').value);
+        if (isNaN(extra)) extra = 0;
+        if (extra < 0) {
+          showError('The extra monthly payment must be 0 or higher.');
+          return;
+        }
+        for (var i = 0; i < debts.length; i++) {
+          var monthlyInterest = debts[i].balance * debts[i].apr / 100 / 12;
+          if (debts[i].min <= monthlyInterest) {
+            showError('The minimum payment on ' + debts[i].label + ' does not cover its monthly interest of about ' + fmtMoney(monthlyInterest) + ', so the balance would keep growing. Raise the minimum payment to pay this debt down.');
+            return;
+          }
+        }
+        var snow = simulate(debts, extra, 'snowball');
+        var aval = simulate(debts, extra, 'avalanche');
+        if (!snow.done || !aval.done) {
+          showError('The payoff would take more than 600 months with these payments. Raise the minimum or extra payment to pay the debts down.');
+          return;
+        }
+        document.getElementById('rSnowMonths').textContent = snow.months + (snow.months === 1 ? ' month' : ' months');
+        document.getElementById('rSnowInt').textContent = fmtMoney(snow.totalInterest);
+        document.getElementById('rAvalMonths').textContent = aval.months + (aval.months === 1 ? ' month' : ' months');
+        document.getElementById('rAvalInt').textContent = fmtMoney(aval.totalInterest);
+        var snowNote = document.getElementById('snowNote');
+        snowNote.textContent = 'Snowball payoff order: ' + snow.order.join(', then ') + '.';
+        snowNote.hidden = false;
+        var avalNote = document.getElementById('avalNote');
+        avalNote.textContent = 'Avalanche payoff order: ' + aval.order.join(', then ') + '.';
+        avalNote.hidden = false;
+        document.getElementById('results').hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ad Budget Planner: Split Spend Across Channels by ROAS | KPICalc</title>
+  <meta name="description" content="Free ad budget planner: split a monthly budget across up to 3 channels by share and expected ROAS to see spend, expected revenue per channel and total expected revenue. Includes example and FAQs.">
+  <link rel="stylesheet" href="../assets/css/style.css?v=5">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Ad Budget Planner",
+    "url": "https://kpicalc.com/ad-budget-calculator/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Plan a monthly ad budget across up to 3 channels: enter each channel share and expected ROAS to get spend, expected revenue per channel and total expected revenue."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is ROAS?",
+        "acceptedAnswer": { "@type": "Answer", "text": "ROAS, return on ad spend, is revenue divided by ad spend. A ROAS of 4.0x means $4 of revenue for every $1 of ad spend. It counts revenue, not profit, so a high ROAS can still lose money once product and operating costs are paid." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I pick the share for each channel?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Start from past results: channels that held their ROAS as spend grew deserve a larger share. Give a new channel a small test share, such as 10 to 20%, and grow it only if results hold at higher spend. Also respect real limits: some audiences are small, and a channel cannot absorb unlimited budget." }
+      },
+      {
+        "@type": "Question",
+        "name": "What if my channel shares do not add up to 100%?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The planner needs the shares to add up to 100% so the whole budget is assigned. If the total is under 100%, some budget is unassigned; if it is over 100%, the plan spends more than the budget. Adjust the shares, or set an unused channel to 0%, until the total is exactly 100%." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is expected revenue a promise?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Expected revenue is the budget times the ROAS you entered, and ROAS is a planning guess from past results or a test. Real ROAS moves with season, competition, creative, and audience size. Treat the total as a planning figure and compare it with actual results each month." }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I put the whole budget in the channel with the highest ROAS?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Usually not. ROAS tends to fall as spend rises on one channel, because the best audiences are reached first and the next ones cost more. A mix also protects you: if one channel has a bad month or a policy problem, the other channels keep running. Keep the strongest channel as the largest share, not the only share." }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4800945095334481"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="../">KPI<span>Calc</span></a>
+      <nav class="nav">
+        <a href="../">Tools</a>
+        <a href="../benchmarks/">Benchmarks</a>
+        <a href="../about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap-narrow article">
+    <p class="breadcrumb"><a href="../">Tools</a> &rsaquo; Ad Budget Planner</p>
+    <h1>Ad Budget Planner</h1>
+    <p class="lede">Split a monthly ad budget across up to three channels and see the spend and expected revenue for each one, plus the total.</p>
+
+    <section class="calc" aria-label="Ad budget planner">
+      <div class="field">
+        <label for="budget">Total monthly budget</label>
+        <div class="input-prefix"><span>$</span><input id="budget" type="number" min="0" step="any" placeholder="10000" inputmode="decimal"></div>
+      </div>
+      <h3 style="margin-top:0">Channel 1</h3>
+      <div class="field">
+        <label for="name1">Channel 1 name</label>
+        <input id="name1" type="text" placeholder="Google" value="Google">
+      </div>
+      <div class="field">
+        <label for="share1">Share of budget <span class="hint">: percent</span></label>
+        <div class="input-prefix"><span>%</span><input id="share1" type="number" min="0" max="100" step="any" placeholder="50" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="roas1">Expected ROAS <span class="hint">: revenue per $1 of spend, for example 4.0</span></label>
+        <input id="roas1" type="number" min="0" step="any" placeholder="4.0" inputmode="decimal">
+      </div>
+      <h3>Channel 2</h3>
+      <div class="field">
+        <label for="name2">Channel 2 name</label>
+        <input id="name2" type="text" placeholder="Meta" value="Meta">
+      </div>
+      <div class="field">
+        <label for="share2">Share of budget <span class="hint">: percent</span></label>
+        <div class="input-prefix"><span>%</span><input id="share2" type="number" min="0" max="100" step="any" placeholder="30" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="roas2">Expected ROAS</label>
+        <input id="roas2" type="number" min="0" step="any" placeholder="3.0" inputmode="decimal">
+      </div>
+      <h3>Channel 3</h3>
+      <div class="field">
+        <label for="name3">Channel 3 name</label>
+        <input id="name3" type="text" placeholder="TikTok" value="TikTok">
+      </div>
+      <div class="field">
+        <label for="share3">Share of budget <span class="hint">: percent, set to 0 if unused</span></label>
+        <div class="input-prefix"><span>%</span><input id="share3" type="number" min="0" max="100" step="any" placeholder="20" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="roas3">Expected ROAS</label>
+        <input id="roas3" type="number" min="0" step="any" placeholder="2.0" inputmode="decimal">
+      </div>
+      <button class="btn" id="calcBtn">Plan my budget</button>
+      <p class="result-note" id="calcError" hidden style="color:#e5484d"></p>
+      <div class="results" id="results" hidden>
+        <div class="result-box"><div class="k" id="kSpend1">Channel 1 spend</div><div class="v" id="rSpend1">–</div></div>
+        <div class="result-box"><div class="k" id="kRev1">Channel 1 revenue</div><div class="v" id="rRev1">–</div></div>
+        <div class="result-box"><div class="k" id="kSpend2">Channel 2 spend</div><div class="v" id="rSpend2">–</div></div>
+        <div class="result-box"><div class="k" id="kRev2">Channel 2 revenue</div><div class="v" id="rRev2">–</div></div>
+        <div class="result-box"><div class="k" id="kSpend3">Channel 3 spend</div><div class="v" id="rSpend3">–</div></div>
+        <div class="result-box"><div class="k" id="kRev3">Channel 3 revenue</div><div class="v" id="rRev3">–</div></div>
+        <div class="result-box"><div class="k">Total expected revenue</div><div class="v" id="rTotal">–</div></div>
+        <div class="result-box"><div class="k">Blended ROAS</div><div class="v" id="rBlend">–</div></div>
+      </div>
+      <p class="result-note" id="resultNote" hidden>Expected revenue is budget times expected ROAS. It is a planning estimate, not a promise: real ROAS varies by season, competition and creative.</p>
+    </section>
+
+    <!-- AdSense slot 1 (enable after approval): in-article, below the tool -->
+    <!--
+    <div class="ad-slot">Advertisement</div>
+    -->
+
+    <h2>How the planner works</h2>
+    <p>Each channel gets a share of the budget, and its expected revenue is its spend times its expected ROAS. Add the channels together for the total. ROAS is revenue divided by ad spend, so a ROAS of 4.0x turns $1 of spend into $4 of revenue.</p>
+    <div class="formula">Channel spend = Total budget × Share %; Channel revenue = Channel spend × Expected ROAS</div>
+    <p><strong>Example.</strong> A $10,000 monthly budget split as Google 50% at 4.0x ROAS, Meta 30% at 3.0x, and TikTok 20% at 2.0x gives: Google $5,000 spend and $20,000 revenue; Meta $3,000 spend and $9,000 revenue; TikTok $2,000 spend and $4,000 revenue. Total expected revenue is <strong>$33,000</strong>, a blended ROAS of 3.3x. These are illustrative figures, not a forecast of any real campaign.</p>
+
+    <h2>Setting shares that hold up</h2>
+    <p>Shares should follow evidence, not habit. Start with the ROAS each channel actually delivered in the past, then give the strongest channel the largest share. Keep a small test share for a new channel, such as 10 to 20% of budget, and grow it only if its ROAS holds as spend rises. Watch for the point where extra spend stops paying: ROAS usually falls as a channel reaches past its best audiences, so the plan that looks best on paper can fail if one channel is pushed too far. Re-run the plan each month with fresh ROAS figures and move budget toward what is working now.</p>
+
+    <h2>What the total does not tell you</h2>
+    <p>Expected revenue is not profit. Subtract product costs, fees, and operating costs before judging whether a plan is worth running. A campaign with a 3.3x blended ROAS still loses money if the cost of goods and fulfilment eats more than about 70% of revenue. Pair this planner with a profit check on your real margins, and track actual spend and revenue against the plan every month so the next plan starts from facts instead of guesses.</p>
+
+    <h2>Related calculators</h2>
+    <ul>
+      <li><a href="../roas-calculator/">ROAS Calculator</a>: work out the ROAS of a campaign you already ran.</li>
+      <li><a href="../roi-calculator/">ROI Calculator</a>: check whether the campaign made a profit after all costs.</li>
+      <li><a href="../cpm-cpc-converter/">CPM/CPC Converter</a>: convert between cost per thousand impressions and cost per click.</li>
+      <li><a href="../cac-calculator/">CAC Calculator</a>: see what each customer from paid ads costs to win.</li>
+      <li><a href="../utm-builder/">UTM Builder</a>: tag campaign links so each channel's results can be tracked.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>What is ROAS?</summary>
+        <p>ROAS, return on ad spend, is revenue divided by ad spend. A ROAS of 4.0x means $4 of revenue for every $1 of ad spend. It counts revenue, not profit, so a high ROAS can still lose money once product and operating costs are paid.</p>
+      </details>
+      <details>
+        <summary>How do I pick the share for each channel?</summary>
+        <p>Start from past results: channels that held their ROAS as spend grew deserve a larger share. Give a new channel a small test share, such as 10 to 20%, and grow it only if results hold at higher spend. Also respect real limits: some audiences are small, and a channel cannot absorb unlimited budget.</p>
+      </details>
+      <details>
+        <summary>What if my channel shares do not add up to 100%?</summary>
+        <p>The planner needs the shares to add up to 100% so the whole budget is assigned. If the total is under 100%, some budget is unassigned; if it is over 100%, the plan spends more than the budget. Adjust the shares, or set an unused channel to 0%, until the total is exactly 100%.</p>
+      </details>
+      <details>
+        <summary>Is expected revenue a promise?</summary>
+        <p>No. Expected revenue is the budget times the ROAS you entered, and ROAS is a planning guess from past results or a test. Real ROAS moves with season, competition, creative, and audience size. Treat the total as a planning figure and compare it with actual results each month.</p>
+      </details>
+      <details>
+        <summary>Should I put the whole budget in the channel with the highest ROAS?</summary>
+        <p>Usually not. ROAS tends to fall as spend rises on one channel, because the best audiences are reached first and the next ones cost more. A mix also protects you: if one channel has a bad month or a policy problem, the other channels keep running. Keep the strongest channel as the largest share, not the only share.</p>
+      </details>
+    </div>
+
+    <!-- AdSense slot 2 (enable after approval): bottom of article -->
+    <!--
+    <div class="ad-slot">Advertisement</div>
+    -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong style="color:var(--ink)">KPICalc</strong>: free marketing calculators.</div>
+      <nav>
+        <a href="../">Tools</a>
+        <a href="../about/">About</a>
+        <a href="../privacy/">Privacy</a>
+      </nav>
+    </div>
+    <p class="disclaimer">KPICalc provides general educational tools only. Results are estimates for planning purposes and are not financial, investment or business advice.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('calcBtn');
+      function fmtMoney(n) {
+        return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      }
+      btn.addEventListener('click', function () {
+        var budget = parseFloat(document.getElementById('budget').value);
+        var shares = [1, 2, 3].map(function (i) { return parseFloat(document.getElementById('share' + i).value); });
+        var roas = [1, 2, 3].map(function (i) { return parseFloat(document.getElementById('roas' + i).value); });
+        var names = [1, 2, 3].map(function (i) {
+          var v = document.getElementById('name' + i).value.trim();
+          return v === '' ? 'Channel ' + i : v;
+        });
+        var err = document.getElementById('calcError');
+        var bad = isNaN(budget) || budget <= 0;
+        for (var j = 0; j < 3; j++) {
+          if (isNaN(shares[j]) || isNaN(roas[j]) || shares[j] < 0 || shares[j] > 100 || roas[j] < 0) bad = true;
+        }
+        if (bad) {
+          err.textContent = 'Please enter a budget greater than 0, and for each channel a share between 0 and 100 and an expected ROAS of 0 or more.';
+          err.hidden = false;
+          document.getElementById('results').hidden = true;
+          document.getElementById('resultNote').hidden = true;
+          return;
+        }
+        var total = shares[0] + shares[1] + shares[2];
+        if (Math.abs(total - 100) > 0.01) {
+          err.textContent = 'The three channel shares add up to ' + total.toFixed(1) + '%, not 100%. Please adjust them so they add up to 100%.';
+          err.hidden = false;
+          document.getElementById('results').hidden = true;
+          document.getElementById('resultNote').hidden = true;
+          return;
+        }
+        err.hidden = true;
+        var totalRev = 0;
+        for (var k = 0; k < 3; k++) {
+          var spend = budget * shares[k] / 100;
+          var rev = spend * roas[k];
+          totalRev += rev;
+          document.getElementById('kSpend' + (k + 1)).textContent = names[k] + ' spend';
+          document.getElementById('kRev' + (k + 1)).textContent = names[k] + ' revenue';
+          document.getElementById('rSpend' + (k + 1)).textContent = fmtMoney(spend);
+          document.getElementById('rRev' + (k + 1)).textContent = fmtMoney(rev);
+        }
+        document.getElementById('rTotal').textContent = fmtMoney(totalRev);
+        document.getElementById('rBlend').textContent = (totalRev / budget).toFixed(2) + 'x';
+        document.getElementById('results').hidden = false;
+        document.getElementById('resultNote').hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

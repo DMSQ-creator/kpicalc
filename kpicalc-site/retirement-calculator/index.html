@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retirement Savings Calculator - Project Your Nest Egg | KPICalc</title>
+  <meta name="description" content="Free retirement savings calculator: enter your age, current savings, monthly contribution and expected return to project your nest egg at retirement. Includes worked example and FAQs.">
+  <link rel="stylesheet" href="../assets/css/style.css?v=5">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Retirement Savings Calculator",
+    "url": "https://kpicalc.com/retirement-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Project your retirement nest egg from your current age, retirement age, current savings, monthly contribution and expected annual return."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this retirement calculator financial advice?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. It is a projection built from your own assumptions: your ages, savings, monthly contribution and expected return. It is general education only, not financial advice. Real returns vary from year to year, and your own situation may call for a different plan." }
+      },
+      {
+        "@type": "Question",
+        "name": "What return should I enter?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Enter a return you want to test, as your own assumption. The result is very sensitive to this number over a long period, so try a range: run the same inputs with a lower return and a higher return, and check whether your plan still works if returns come in below what you hope for." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the result adjust for inflation?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The result is in nominal dollars: it does not adjust for inflation, so the same amount will buy less in the future than it does now. A nest egg that looks large in nominal dollars has less spending power after many years of rising prices." }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if I retire later?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Retiring later adds more years of contributions and more time for returns to compound, so the projected nest egg grows. Enter a later retirement age in the calculator to compare the two plans side by side with the same savings and contribution." }
+      },
+      {
+        "@type": "Question",
+        "name": "What if I stop contributing?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Enter 0 as the monthly contribution. The projection then grows only from your current savings at the return you enter. You can also compare that result with your normal contribution to see how much the monthly saving adds over the years to retirement." }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4800945095334481"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="../">KPI<span>Calc</span></a>
+      <nav class="nav">
+        <a href="../">Tools</a>
+        <a href="../benchmarks/">Benchmarks</a>
+        <a href="../about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap-narrow article">
+    <p class="breadcrumb"><a href="../">Tools</a> &rsaquo; Retirement Savings Calculator</p>
+    <h1>Retirement Savings Calculator</h1>
+    <p class="lede">Enter your age, savings, monthly contribution and expected return. Instantly see your projected nest egg at retirement.</p>
+
+    <section class="calc" aria-label="Retirement savings calculator">
+      <div class="field">
+        <label for="age">Current age <span class="hint">- how old you are now</span></label>
+        <input id="age" type="number" min="0" step="any" placeholder="30">
+      </div>
+      <div class="field">
+        <label for="retireAge">Retirement age <span class="hint">- when you plan to stop working</span></label>
+        <input id="retireAge" type="number" min="0" step="any" placeholder="65">
+      </div>
+      <div class="field">
+        <label for="savings">Current savings <span class="hint">- what you have saved so far</span></label>
+        <div class="input-prefix"><span>$</span><input id="savings" type="number" min="0" step="any" placeholder="20,000" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="contrib">Monthly contribution <span class="hint">- added at the end of each month</span></label>
+        <div class="input-prefix"><span>$</span><input id="contrib" type="number" min="0" step="any" placeholder="500" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="rate">Expected annual return <span class="hint">- percent per year, your own assumption</span></label>
+        <div class="input-prefix"><input id="rate" type="number" min="0" step="any" placeholder="7" inputmode="decimal"><span>%</span></div>
+      </div>
+      <button class="btn" id="calcBtn">Calculate retirement savings</button>
+      <p class="result-note" id="errorMsg" hidden style="color:#e5484d"></p>
+      <div class="results" id="results" hidden>
+        <div class="result-box"><div class="k">Projected nest egg</div><div class="v" id="rNestEgg">-</div></div>
+        <div class="result-box"><div class="k">Total contributions</div><div class="v" id="rContrib">-</div></div>
+        <div class="result-box"><div class="k">Investment growth</div><div class="v" id="rGrowth">-</div></div>
+      </div>
+      <p class="result-note" id="resultNote" hidden></p>
+    </section>
+
+    <!-- AdSense slot 1 (enable after approval): in-article, below the tool -->
+    <!--
+    <div class="ad-slot">Advertisement</div>
+    -->
+
+    <h2>How the projection works</h2>
+    <p>This calculator builds a projection from your own numbers. It takes your current savings, adds your monthly contributions, and applies the annual return you enter, compounded monthly, until the retirement age you choose. The result is the balance those inputs would produce if the return stayed the same every year. It is a projection, not a forecast and not financial advice. Real returns vary from year to year, and a single bad year or good year can move the result a long way.</p>
+
+    <h2>Worked example</h2>
+    <p>Example: you are 30, plan to retire at 65, have $20,000 saved, add $500 at the end of each month, and assume a 7 percent annual return. That is 35 years of saving, or 420 monthly contributions. Your total contributions are $230,000: the $20,000 you already have plus $210,000 of monthly payments. The projected nest egg is about $1,130,650.34, and the investment growth is about $900,650.34. Growth is most of the final balance, because 35 years gives returns a long time to build on themselves.</p>
+
+    <h2>What changes the result most</h2>
+    <p>Three inputs move the result more than the rest: how many years you save, how much you add each month, and the return you assume. Starting earlier matters because extra years add both more contributions and more time for returns to compound. A higher assumed return raises the projection a lot over 35 years, so treat the return as your own assumption to test, not a promise. Try a lower return too, and check whether the plan still works if returns come in below what you hope for.</p>
+
+    <h2>What this calculator leaves out</h2>
+    <p>The result is in nominal dollars: it does not adjust for inflation, so the same amount will buy less in 35 years than it does now. It also leaves out tax, fees, employer matches, and any withdrawals before retirement. Use it to compare saving plans side by side, and check the details of your own accounts before acting on the numbers.</p>
+
+    <h2>Related calculators</h2>
+    <ul>
+      <li><a href="../compound-interest-calculator/">Compound Interest Calculator</a> - see how savings grow over time.</li>
+      <li><a href="../mortgage-calculator/">Mortgage Payment Calculator</a> - work out a monthly loan payment.</li>
+      <li><a href="../roi-calculator/">ROI Calculator</a> - check the return on an investment.</li>
+      <li><a href="../profit-margin-calculator/">Profit Margin Calculator</a> - work out margin on revenue and cost.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Is this retirement calculator financial advice?</summary>
+        <p>No. It is a projection built from your own assumptions: your ages, savings, monthly contribution and expected return. It is general education only, not financial advice. Real returns vary from year to year, and your own situation may call for a different plan.</p>
+      </details>
+      <details>
+        <summary>What return should I enter?</summary>
+        <p>Enter a return you want to test, as your own assumption. The result is very sensitive to this number over a long period, so try a range: run the same inputs with a lower return and a higher return, and check whether your plan still works if returns come in below what you hope for.</p>
+      </details>
+      <details>
+        <summary>Does the result adjust for inflation?</summary>
+        <p>No. The result is in nominal dollars: it does not adjust for inflation, so the same amount will buy less in the future than it does now. A nest egg that looks large in nominal dollars has less spending power after many years of rising prices.</p>
+      </details>
+      <details>
+        <summary>What happens if I retire later?</summary>
+        <p>Retiring later adds more years of contributions and more time for returns to compound, so the projected nest egg grows. Enter a later retirement age in the calculator to compare the two plans side by side with the same savings and contribution.</p>
+      </details>
+      <details>
+        <summary>What if I stop contributing?</summary>
+        <p>Enter 0 as the monthly contribution. The projection then grows only from your current savings at the return you enter. You can also compare that result with your normal contribution to see how much the monthly saving adds over the years to retirement.</p>
+      </details>
+    </div>
+
+    <!-- AdSense slot 2 (enable after approval): bottom of article -->
+    <!--
+    <div class="ad-slot">Advertisement</div>
+    -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong style="color:var(--ink)">KPICalc</strong> - free marketing calculators.</div>
+      <nav>
+        <a href="../">Tools</a>
+        <a href="../about/">About</a>
+        <a href="../privacy/">Privacy</a>
+      </nav>
+    </div>
+    <p class="disclaimer">KPICalc provides general educational tools only. Results are estimates for planning purposes and are not financial, investment or business advice.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('calcBtn');
+      var err = document.getElementById('errorMsg');
+      var note = document.getElementById('resultNote');
+      function fmtMoney(n) {
+        return '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function showError(msg) {
+        err.textContent = msg;
+        err.hidden = false;
+        document.getElementById('results').hidden = true;
+        note.hidden = true;
+      }
+      btn.addEventListener('click', function () {
+        var age = parseFloat(document.getElementById('age').value);
+        var retireAge = parseFloat(document.getElementById('retireAge').value);
+        var savings = parseFloat(document.getElementById('savings').value);
+        var contrib = parseFloat(document.getElementById('contrib').value);
+        var rate = parseFloat(document.getElementById('rate').value);
+        if (isNaN(age) || age < 0 || age > 120) { showError('Please enter a current age between 0 and 120.'); return; }
+        if (isNaN(retireAge) || retireAge < 0 || retireAge > 120) { showError('Please enter a retirement age between 0 and 120.'); return; }
+        if (retireAge <= age) { showError('Retirement age must be greater than your current age.'); return; }
+        if (isNaN(savings) || savings < 0) { showError('Please enter current savings of 0 or more.'); return; }
+        if (isNaN(contrib) || contrib < 0) { showError('Please enter a monthly contribution of 0 or more.'); return; }
+        if (isNaN(rate) || rate < 0) { showError('Please enter an expected annual return of 0 or more.'); return; }
+        var years = retireAge - age;
+        var months = years * 12;
+        var r = rate / 100 / 12;
+        var nestEgg = r === 0 ? savings + contrib * months : savings * Math.pow(1 + r, months) + contrib * ((Math.pow(1 + r, months) - 1) / r);
+        if (!isFinite(nestEgg)) { showError('The result is too large to calculate. Please try smaller inputs.'); return; }
+        var totalContrib = savings + contrib * months;
+        var growth = nestEgg - totalContrib;
+        err.hidden = true;
+        document.getElementById('rNestEgg').textContent = fmtMoney(nestEgg);
+        document.getElementById('rContrib').textContent = fmtMoney(totalContrib);
+        document.getElementById('rGrowth').textContent = fmtMoney(growth);
+        document.getElementById('results').hidden = false;
+        note.textContent = 'Projection over ' + years + ' years from your own assumptions. It does not adjust for inflation, tax or fees, and is not financial advice.';
+        note.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

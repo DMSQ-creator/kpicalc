@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaaS Pricing Calculator: MRR, ARR and Revenue Per Seat | KPICalc</title>
+  <meta name="description" content="Free SaaS pricing calculator: enter price per seat, seats and discount to get MRR, ARR and revenue per seat, plus a 12-month projection at your seat growth rate. Includes example and FAQs.">
+  <link rel="stylesheet" href="../assets/css/style.css?v=5">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SaaS Pricing Calculator",
+    "url": "https://kpicalc.com/saas-pricing-calculator/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Calculate MRR, ARR and revenue per seat from price per seat, seats and discount, with a 12-month projection at a monthly seat growth rate."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is MRR?",
+        "acceptedAnswer": { "@type": "Answer", "text": "MRR, monthly recurring revenue, is the revenue you expect from subscriptions each month. For seat-based pricing it is price per seat times seats, after discounts. A plan at $49 per seat with 100 seats and a 10% discount gives MRR of $4,410." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between MRR and ARR?",
+        "acceptedAnswer": { "@type": "Answer", "text": "ARR, annual recurring revenue, is MRR times 12. It shows the same business on a yearly scale. ARR is a run-rate figure: it assumes the current month repeats twelve times. If customers pay annually, ARR should reflect contracted annual amounts instead of a simple MRR times 12." }
+      },
+      {
+        "@type": "Question",
+        "name": "Should a discount apply to MRR?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. MRR counts the price customers actually pay, so a 10% discount lowers MRR by 10%. Reporting the full list price as MRR overstates revenue and hides how much discounting costs. If a discount is temporary, note when it ends so the MRR step-up is not a surprise." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is revenue per seat used for?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Revenue per seat is MRR divided by seats, and it shows the average price actually paid per seat after discounts. Use it to compare plans, to spot when heavy discounting is dragging the average down, and to test price changes: if revenue per seat rises while seats hold, the change is working." }
+      },
+      {
+        "@type": "Question",
+        "name": "How does seat growth change MRR over 12 months?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Seat growth compounds: each month adds a percentage of a growing seat count. At 5% monthly growth, 100 seats become about 180 seats in 12 months, because 100 times 1.05 to the power of 12 is about 180. Ending MRR is price per seat times ending seats after discount, so the same plan at $49 per seat with a 10% discount reaches about $7,920 in monthly MRR." }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4800945095334481"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="../">KPI<span>Calc</span></a>
+      <nav class="nav">
+        <a href="../">Tools</a>
+        <a href="../benchmarks/">Benchmarks</a>
+        <a href="../about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap-narrow article">
+    <p class="breadcrumb"><a href="../">Tools</a> &rsaquo; SaaS Pricing Calculator</p>
+    <h1>SaaS Pricing Calculator</h1>
+    <p class="lede">Price a seat-based plan and see MRR, ARR and revenue per seat, plus where 12 months of seat growth takes you.</p>
+
+    <section class="calc" aria-label="SaaS pricing calculator">
+      <div class="field">
+        <label for="seatPrice">Price per seat per month</label>
+        <div class="input-prefix"><span>$</span><input id="seatPrice" type="number" min="0" step="any" placeholder="49" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="seats">Seats <span class="hint">: paying seats right now</span></label>
+        <input id="seats" type="number" min="0" step="any" placeholder="100" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="discount">Discount <span class="hint">: percent off the list price, 0 to less than 100</span></label>
+        <div class="input-prefix"><span>%</span><input id="discount" type="number" min="0" max="100" step="any" placeholder="10" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="growth">Monthly seat growth <span class="hint">: percent per month for the 12-month projection, 0 or more</span></label>
+        <div class="input-prefix"><span>%</span><input id="growth" type="number" min="0" step="any" placeholder="5" inputmode="decimal"></div>
+      </div>
+      <button class="btn" id="calcBtn">Calculate pricing</button>
+      <p class="result-note" id="calcError" hidden style="color:#e5484d"></p>
+      <div class="results" id="results" hidden>
+        <div class="result-box"><div class="k">MRR</div><div class="v" id="rMrr">–</div></div>
+        <div class="result-box"><div class="k">ARR</div><div class="v" id="rArr">–</div></div>
+        <div class="result-box"><div class="k">Revenue per seat</div><div class="v" id="rPerSeat">–</div></div>
+        <div class="result-box"><div class="k">Seats after 12 months</div><div class="v" id="rEndSeats">–</div></div>
+        <div class="result-box"><div class="k">MRR after 12 months</div><div class="v" id="rEndMrr">–</div></div>
+      </div>
+      <p class="result-note" id="resultNote" hidden>The 12-month projection assumes the same monthly seat growth and the same discount, with no churn. Real seat counts move with signups, upgrades, downgrades and cancellations.</p>
+    </section>
+
+    <!-- AdSense slot 1 (enable after approval): in-article, below the tool -->
+    <!--
+    <div class="ad-slot">Advertisement</div>
+    -->
+
+    <h2>How seat pricing turns into MRR</h2>
+    <p>MRR is the price customers actually pay each month. For seat-based pricing, multiply the price per seat by the number of seats, then apply the discount. ARR is MRR times 12, and revenue per seat is MRR divided by seats.</p>
+    <div class="formula">MRR = Price per seat × Seats × (1 − Discount %); ARR = MRR × 12</div>
+    <p><strong>Example.</strong> A plan at $49 per seat with 100 seats and a 10% discount gives MRR of $49 × 100 × 0.90 = <strong>$4,410</strong>, ARR of $4,410 × 12 = <strong>$52,920</strong>, and revenue per seat of <strong>$44.10</strong>. These are illustrative figures from the formulas above.</p>
+
+    <h2>Reading the 12-month projection</h2>
+    <p>Seat growth compounds: each month adds a percentage of a growing seat count, so the curve bends upward. At 5% monthly growth, the example plan grows from 100 seats to about 180 seats in 12 months, and ending MRR reaches about $7,920 at the same $49 price and 10% discount. The projection keeps price and discount fixed, so it isolates the effect of seat growth alone. Use it to test plans: a higher seat price raises MRR at once, while a higher growth rate takes time to show. If the projection looks too good, check the growth input first, since a small change in monthly growth makes a large difference after twelve months of compounding.</p>
+
+    <h2>Discounts and the average seat</h2>
+    <p>Revenue per seat is the honest check on discounting. List price says $49, but after a 10% discount each seat pays $44.10. If some customers pay full price and others get 20% off, the average sits between the two, and it falls every time a new deal adds a discount. Watch that average when you test a price rise: if revenue per seat rises while the seat count holds, the rise is working. If seats fall by more than the price gained, MRR falls, and the rise cost more than it earned.</p>
+
+    <h2>Related calculators</h2>
+    <ul>
+      <li><a href="../saas-churn-calculator/">SaaS Churn Calculator</a>: see how churn eats into MRR and customer counts.</li>
+      <li><a href="../ltv-cac-ratio/">LTV:CAC Ratio Calculator</a>: check whether customer value covers acquisition cost.</li>
+      <li><a href="../profit-margin-calculator/">Profit Margin Calculator</a>: check the margin behind each seat price.</li>
+      <li><a href="../cac-calculator/">CAC Calculator</a>: work out what each new customer costs to win.</li>
+      <li><a href="../discount-pricing-calculator/">Discount &amp; Pricing Calculator</a>: test discounts and price increases on unit prices.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>What is MRR?</summary>
+        <p>MRR, monthly recurring revenue, is the revenue you expect from subscriptions each month. For seat-based pricing it is price per seat times seats, after discounts. A plan at $49 per seat with 100 seats and a 10% discount gives MRR of $4,410.</p>
+      </details>
+      <details>
+        <summary>What is the difference between MRR and ARR?</summary>
+        <p>ARR, annual recurring revenue, is MRR times 12. It shows the same business on a yearly scale. ARR is a run-rate figure: it assumes the current month repeats twelve times. If customers pay annually, ARR should reflect contracted annual amounts instead of a simple MRR times 12.</p>
+      </details>
+      <details>
+        <summary>Should a discount apply to MRR?</summary>
+        <p>Yes. MRR counts the price customers actually pay, so a 10% discount lowers MRR by 10%. Reporting the full list price as MRR overstates revenue and hides how much discounting costs. If a discount is temporary, note when it ends so the MRR step-up is not a surprise.</p>
+      </details>
+      <details>
+        <summary>What is revenue per seat used for?</summary>
+        <p>Revenue per seat is MRR divided by seats, and it shows the average price actually paid per seat after discounts. Use it to compare plans, to spot when heavy discounting is dragging the average down, and to test price changes: if revenue per seat rises while seats hold, the change is working.</p>
+      </details>
+      <details>
+        <summary>How does seat growth change MRR over 12 months?</summary>
+        <p>Seat growth compounds: each month adds a percentage of a growing seat count. At 5% monthly growth, 100 seats become about 180 seats in 12 months, because 100 times 1.05 to the power of 12 is about 180. Ending MRR is price per seat times ending seats after discount, so the same plan at $49 per seat with a 10% discount reaches about $7,920 in monthly MRR.</p>
+      </details>
+    </div>
+
+    <!-- AdSense slot 2 (enable after approval): bottom of article -->
+    <!--
+    <div class="ad-slot">Advertisement</div>
+    -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong style="color:var(--ink)">KPICalc</strong>: free marketing calculators.</div>
+      <nav>
+        <a href="../">Tools</a>
+        <a href="../about/">About</a>
+        <a href="../privacy/">Privacy</a>
+      </nav>
+    </div>
+    <p class="disclaimer">KPICalc provides general educational tools only. Results are estimates for planning purposes and are not financial, investment or business advice.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('calcBtn');
+      function fmtMoney(n) {
+        return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      }
+      btn.addEventListener('click', function () {
+        var price = parseFloat(document.getElementById('seatPrice').value);
+        var seats = parseFloat(document.getElementById('seats').value);
+        var disc = parseFloat(document.getElementById('discount').value);
+        var growth = parseFloat(document.getElementById('growth').value);
+        var err = document.getElementById('calcError');
+        if (isNaN(price) || isNaN(seats) || isNaN(disc) || isNaN(growth) || price <= 0 || seats <= 0 || disc < 0 || disc >= 100 || growth < 0) {
+          err.textContent = 'Please enter a price per seat greater than 0, seats greater than 0, a discount from 0 to less than 100, and a monthly seat growth of 0 or more.';
+          err.hidden = false;
+          document.getElementById('results').hidden = true;
+          document.getElementById('resultNote').hidden = true;
+          return;
+        }
+        err.hidden = true;
+        var factor = 1 - disc / 100;
+        var mrr = price * seats * factor;
+        var endSeats = seats * Math.pow(1 + growth / 100, 12);
+        var endMrr = price * endSeats * factor;
+        document.getElementById('rMrr').textContent = fmtMoney(mrr);
+        document.getElementById('rArr').textContent = fmtMoney(mrr * 12);
+        document.getElementById('rPerSeat').textContent = '$' + (price * factor).toFixed(2);
+        document.getElementById('rEndSeats').textContent = Math.round(endSeats).toLocaleString('en-US');
+        document.getElementById('rEndMrr').textContent = fmtMoney(endMrr);
+        document.getElementById('results').hidden = false;
+        document.getElementById('resultNote').hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

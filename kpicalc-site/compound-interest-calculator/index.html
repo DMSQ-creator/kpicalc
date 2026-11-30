@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compound Interest Calculator - Future Value and Interest Earned | KPICalc</title>
+  <meta name="description" content="Free compound interest calculator: enter your principal, monthly contribution, rate and years to get future value, total contributions and interest earned. Includes formula, worked example and FAQs.">
+  <link rel="stylesheet" href="../assets/css/style.css?v=5">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Compound Interest Calculator",
+    "url": "https://kpicalc.com/compound-interest-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Calculate the future value of savings with compound interest from your principal, monthly contribution, annual rate, years and compounding frequency."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is compound interest?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Compound interest means you earn interest on your interest. Each period, the return is calculated on a larger balance, because past returns stay in the account and earn returns of their own. That is why the balance grows faster over time instead of in a straight line." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between monthly and annual compounding?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Compounding frequency is how often returns are added to the balance. Monthly compounding adds returns 12 times a year, so each new return starts earning sooner than with annual compounding. The same inputs give a slightly higher future value with monthly compounding than with annual compounding." }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my contributions counted at the start or the end of the month?",
+        "acceptedAnswer": { "@type": "Answer", "text": "This calculator counts each monthly contribution at the end of the month, so a contribution made in a given month starts earning interest the next month. Contributions made at the start of the month would earn slightly more, because each one would have one extra month to grow." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the result include tax or inflation?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The result is the nominal future value before tax, fees and inflation. Tax and fees reduce what you keep, and inflation reduces what the money will buy, so the spending power of the final balance is lower than the number shown." }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if the interest rate is 0 percent?",
+        "acceptedAnswer": { "@type": "Answer", "text": "With a 0 percent rate there is no growth, so the future value is simply the starting principal plus all of the monthly contributions. For example, $10,000 plus $200 a month for 20 years is $58,000 with no interest at all." }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4800945095334481"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="../">KPI<span>Calc</span></a>
+      <nav class="nav">
+        <a href="../">Tools</a>
+        <a href="../benchmarks/">Benchmarks</a>
+        <a href="../about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap-narrow article">
+    <p class="breadcrumb"><a href="../">Tools</a> &rsaquo; Compound Interest Calculator</p>
+    <h1>Compound Interest Calculator</h1>
+    <p class="lede">Enter your principal, monthly contribution, rate and years. Instantly see your future value, total contributions and interest earned.</p>
+
+    <section class="calc" aria-label="Compound interest calculator">
+      <div class="field">
+        <label for="principal">Starting principal <span class="hint">- what you start with</span></label>
+        <div class="input-prefix"><span>$</span><input id="principal" type="number" min="0" step="any" placeholder="10,000" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="contrib">Monthly contribution <span class="hint">- added at the end of each month</span></label>
+        <div class="input-prefix"><span>$</span><input id="contrib" type="number" min="0" step="any" placeholder="200" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="rate">Annual interest rate <span class="hint">- percent per year</span></label>
+        <div class="input-prefix"><input id="rate" type="number" min="0" step="any" placeholder="7" inputmode="decimal"><span>%</span></div>
+      </div>
+      <div class="field">
+        <label for="years">Years <span class="hint">- how long the money grows</span></label>
+        <input id="years" type="number" min="0" step="any" placeholder="20">
+      </div>
+      <div class="field">
+        <label for="freq">Compounding frequency</label>
+        <select id="freq">
+          <option value="monthly">Monthly</option>
+          <option value="annual">Annual</option>
+        </select>
+      </div>
+      <button class="btn" id="calcBtn">Calculate compound interest</button>
+      <p class="result-note" id="errorMsg" hidden style="color:#e5484d"></p>
+      <div class="results" id="results" hidden>
+        <div class="result-box"><div class="k">Future value</div><div class="v" id="rFv">-</div></div>
+        <div class="result-box"><div class="k">Total contributions</div><div class="v" id="rContrib">-</div></div>
+        <div class="result-box"><div class="k">Interest earned</div><div class="v" id="rInterest">-</div></div>
+      </div>
+      <p class="result-note" id="resultNote" hidden></p>
+    </section>
+
+    <!-- AdSense slot 1 (enable after approval): in-article, below the tool -->
+    <!--
+    <div class="ad-slot">Advertisement</div>
+    -->
+
+    <h2>How compound interest works</h2>
+    <p>Compound interest means you earn interest on your interest. Each period, the return is calculated on a larger balance, because past returns stay in the account and earn returns of their own. That is why the balance grows faster over time instead of in a straight line. The effect is small in the first years and much larger later, when the balance built up by earlier returns does most of the work.</p>
+    <div class="formula">Future value = P x (1 + r)^n + PMT x (((1 + r)^n - 1) / r)</div>
+    <p>In this formula, P is the starting principal, PMT is the contribution per period, r is the rate per period, and n is the number of periods. With monthly compounding, r is the annual rate divided by 12 and n is years times 12. Contributions are counted at the end of each month, so a contribution made in a given month starts earning interest the next month.</p>
+
+    <h2>Worked example</h2>
+    <p>Example: you start with $10,000, add $200 at the end of each month, earn 7 percent a year, and keep it going for 20 years with monthly compounding. Your total contributions are $58,000: the $10,000 start plus $48,000 of monthly payments. The future value is about $144,572.72, and the interest earned is about $86,572.72. Interest is the largest part of the final balance, which shows how much of the growth comes from returns building on returns over 20 years.</p>
+
+    <h2>Monthly or annual compounding</h2>
+    <p>Compounding frequency is how often returns are added to the balance. Monthly compounding adds returns 12 times a year, so each new return starts earning sooner than with annual compounding. The same example with annual compounding gives a future value of about $137,086.03, which is lower by about $7,486.69. The gap comes only from timing. The calculator does not include tax, fees, or inflation, and it assumes a fixed rate and fixed monthly contributions for the full period.</p>
+
+    <h2>Related calculators</h2>
+    <ul>
+      <li><a href="../retirement-calculator/">Retirement Savings Calculator</a> - project a nest egg from monthly saving.</li>
+      <li><a href="../mortgage-calculator/">Mortgage Payment Calculator</a> - work out a monthly loan payment.</li>
+      <li><a href="../roi-calculator/">ROI Calculator</a> - check the return on an investment.</li>
+      <li><a href="../ltv-cac-ratio/">LTV:CAC Ratio Calculator</a> - compare customer value with acquisition cost.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>What is compound interest?</summary>
+        <p>Compound interest means you earn interest on your interest. Each period, the return is calculated on a larger balance, because past returns stay in the account and earn returns of their own. That is why the balance grows faster over time instead of in a straight line.</p>
+      </details>
+      <details>
+        <summary>What is the difference between monthly and annual compounding?</summary>
+        <p>Compounding frequency is how often returns are added to the balance. Monthly compounding adds returns 12 times a year, so each new return starts earning sooner than with annual compounding. The same inputs give a slightly higher future value with monthly compounding than with annual compounding.</p>
+      </details>
+      <details>
+        <summary>Are my contributions counted at the start or the end of the month?</summary>
+        <p>This calculator counts each monthly contribution at the end of the month, so a contribution made in a given month starts earning interest the next month. Contributions made at the start of the month would earn slightly more, because each one would have one extra month to grow.</p>
+      </details>
+      <details>
+        <summary>Does the result include tax or inflation?</summary>
+        <p>No. The result is the nominal future value before tax, fees and inflation. Tax and fees reduce what you keep, and inflation reduces what the money will buy, so the spending power of the final balance is lower than the number shown.</p>
+      </details>
+      <details>
+        <summary>What happens if the interest rate is 0 percent?</summary>
+        <p>With a 0 percent rate there is no growth, so the future value is simply the starting principal plus all of the monthly contributions. For example, $10,000 plus $200 a month for 20 years is $58,000 with no interest at all.</p>
+      </details>
+    </div>
+
+    <!-- AdSense slot 2 (enable after approval): bottom of article -->
+    <!--
+    <div class="ad-slot">Advertisement</div>
+    -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong style="color:var(--ink)">KPICalc</strong> - free marketing calculators.</div>
+      <nav>
+        <a href="../">Tools</a>
+        <a href="../about/">About</a>
+        <a href="../privacy/">Privacy</a>
+      </nav>
+    </div>
+    <p class="disclaimer">KPICalc provides general educational tools only. Results are estimates for planning purposes and are not financial, investment or business advice.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('calcBtn');
+      var err = document.getElementById('errorMsg');
+      var note = document.getElementById('resultNote');
+      function fmtMoney(n) {
+        return '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function showError(msg) {
+        err.textContent = msg;
+        err.hidden = false;
+        document.getElementById('results').hidden = true;
+        note.hidden = true;
+      }
+      btn.addEventListener('click', function () {
+        var principal = parseFloat(document.getElementById('principal').value);
+        var contrib = parseFloat(document.getElementById('contrib').value);
+        var rate = parseFloat(document.getElementById('rate').value);
+        var years = parseFloat(document.getElementById('years').value);
+        var freq = document.getElementById('freq').value;
+        if (isNaN(principal) || principal < 0) { showError('Please enter a starting principal of 0 or more.'); return; }
+        if (isNaN(contrib) || contrib < 0) { showError('Please enter a monthly contribution of 0 or more.'); return; }
+        if (isNaN(rate) || rate < 0) { showError('Please enter an annual interest rate of 0 or more.'); return; }
+        if (isNaN(years) || years <= 0) { showError('Please enter a number of years greater than 0.'); return; }
+        if (principal + contrib <= 0) { showError('Please enter a principal or a monthly contribution greater than 0.'); return; }
+        var totalContrib = principal + contrib * 12 * years;
+        var fv;
+        if (freq === 'monthly') {
+          var r = rate / 100 / 12;
+          var n = years * 12;
+          fv = r === 0 ? principal + contrib * n : principal * Math.pow(1 + r, n) + contrib * ((Math.pow(1 + r, n) - 1) / r);
+        } else {
+          var ra = rate / 100;
+          fv = ra === 0 ? principal + contrib * 12 * years : principal * Math.pow(1 + ra, years) + contrib * 12 * ((Math.pow(1 + ra, years) - 1) / ra);
+        }
+        if (!isFinite(fv)) { showError('The result is too large to calculate. Please try smaller inputs.'); return; }
+        var interest = fv - totalContrib;
+        err.hidden = true;
+        document.getElementById('rFv').textContent = fmtMoney(fv);
+        document.getElementById('rContrib').textContent = fmtMoney(totalContrib);
+        document.getElementById('rInterest').textContent = fmtMoney(interest);
+        document.getElementById('results').hidden = false;
+        note.textContent = 'Contributions are counted at the end of each month. Tax, fees and inflation are not included.';
+        note.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

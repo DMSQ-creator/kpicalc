@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salary Converter - Hourly to Annual Salary | KPICalc</title>
+  <meta name="description" content="Free salary converter: convert hourly, daily, weekly, monthly and annual pay instantly. Includes optional take-home pay after a flat tax rate.">
+  <link rel="stylesheet" href="../assets/css/style.css?v=5">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Salary Converter",
+    "url": "https://kpicalc.com/salary-converter/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Convert pay between hourly, daily, weekly, monthly and annual amounts, with an optional flat tax rate to show take-home pay for each period."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you convert hourly pay to an annual salary?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Multiply the hourly rate by 40 hours per week and by 52 weeks per year. That is 2,080 hours per year. For example, $50 per hour x 40 hours x 52 weeks = $104,000 per year." }
+      },
+      {
+        "@type": "Question",
+        "name": "How many working days are in a month?",
+        "acceptedAnswer": { "@type": "Answer", "text": "This converter uses 260 working days per year (5 days per week x 52 weeks), which works out to 260 / 12 = 21.67 working days per month. Monthly pay is the annual salary divided by 12." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the converter include overtime?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The converter assumes a standard 40-hour week at the same hourly rate. If you regularly work overtime at a higher rate, add that pay separately instead of folding it into the hourly rate." }
+      },
+      {
+        "@type": "Question",
+        "name": "How is take-home pay calculated?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Take-home pay is the gross amount minus a single flat tax rate you enter. For example, at a 20% rate, take-home pay is 80% of gross pay. Real paychecks use tax bands plus deductions, so this is a rough estimate, not a payslip figure." }
+      },
+      {
+        "@type": "Question",
+        "name": "What if I work part time or a different number of hours?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The converter assumes a full-time schedule of 40 hours per week. For part-time work, convert from your actual weekly hours instead: multiply your hourly rate by your usual weekly hours, then by 52 weeks for the annual figure." }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4800945095334481"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="../">KPI<span>Calc</span></a>
+      <nav class="nav">
+        <a href="../">Tools</a>
+        <a href="../benchmarks/">Benchmarks</a>
+        <a href="../about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap-narrow article">
+    <p class="breadcrumb"><a href="../">Tools</a> &rsaquo; Salary Converter</p>
+    <h1>Salary Converter</h1>
+    <p class="lede">Enter your pay in any period and see the equivalent hourly, daily, weekly, monthly and annual amounts, with optional take-home pay after tax.</p>
+
+    <section class="calc" aria-label="Salary converter">
+      <div class="field">
+        <label for="amount">Pay amount</label>
+        <div class="input-prefix"><span>$</span><input id="amount" type="number" min="0" step="any" placeholder="50" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="period">Pay period</label>
+        <select id="period">
+          <option value="hourly">Per hour</option>
+          <option value="daily">Per day</option>
+          <option value="weekly">Per week</option>
+          <option value="monthly">Per month</option>
+          <option value="annual">Per year</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="tax">Tax rate <span class="hint">- % flat rate, optional; used for take-home pay</span></label>
+        <input id="tax" type="number" min="0" max="100" step="any" placeholder="20">
+      </div>
+      <button class="btn" id="calcBtn">Convert Salary</button>
+      <p class="result-note" id="errorMsg" hidden></p>
+      <div class="results" id="results" hidden>
+        <div class="result-box"><div class="k">Per hour</div><div class="v" id="rHourly">–</div></div>
+        <div class="result-box"><div class="k">Per day</div><div class="v" id="rDaily">–</div></div>
+        <div class="result-box"><div class="k">Per week</div><div class="v" id="rWeekly">–</div></div>
+        <div class="result-box"><div class="k">Per month</div><div class="v" id="rMonthly">–</div></div>
+        <div class="result-box"><div class="k">Per year</div><div class="v" id="rAnnual">–</div></div>
+      </div>
+      <div class="results" id="takeHome" hidden>
+        <div class="result-box"><div class="k">Take-home per hour</div><div class="v" id="tHourly">–</div></div>
+        <div class="result-box"><div class="k">Take-home per day</div><div class="v" id="tDaily">–</div></div>
+        <div class="result-box"><div class="k">Take-home per week</div><div class="v" id="tWeekly">–</div></div>
+        <div class="result-box"><div class="k">Take-home per month</div><div class="v" id="tMonthly">–</div></div>
+        <div class="result-box"><div class="k">Take-home per year</div><div class="v" id="tAnnual">–</div></div>
+      </div>
+      <p class="result-note" id="resultNote" hidden></p>
+    </section>
+
+    <!-- AdSense slot 1 (enable after approval): in-article, below the tool -->
+    <!--
+    <div class="ad-slot">Advertisement</div>
+    -->
+
+    <h2>The assumptions behind the conversion</h2>
+    <p>The converter uses standard full-time assumptions: 40 hours per week, 5 days per week, 52 weeks per year, and 260 working days per year. That gives 2,080 working hours per year and 21.67 working days per month (260 divided by 12). These assumptions are stated here so you can check whether they fit your job before trusting the numbers.</p>
+
+    <h2>The formulas</h2>
+    <div class="formula">Annual pay = Hourly rate x 40 hours x 52 weeks</div>
+    <div class="formula">Weekly pay = Hourly rate x 40, Daily pay = Hourly rate x 8, Monthly pay = Annual pay / 12</div>
+    <p>Every conversion goes through the annual figure first. A daily rate becomes annual pay by multiplying by 5 days and 52 weeks. A monthly rate becomes annual pay by multiplying by 12. The other periods are then worked out from that annual figure.</p>
+
+    <h2>Worked example</h2>
+    <p>Take $50 per hour as an example. Weekly pay is $50 x 40 = $2,000. Annual pay is $2,000 x 52 = $104,000. Daily pay is $50 x 8 = $400. Monthly pay is $104,000 / 12 = $8,666.67. With a 20% flat tax rate as an example, take-home pay is 80% of each figure: $83,200 per year, or $6,933.33 per month.</p>
+
+    <h2>What the take-home figure leaves out</h2>
+    <p>The optional tax rate is a single flat rate applied to all pay. Real paychecks use tax bands, plus deductions for retirement, health insurance and other items, so the take-home figure here is a rough estimate, not a payslip. Use it to compare job offers, then check the exact numbers with a payroll calculator or your employer.</p>
+
+    <h2>Related tools</h2>
+    <p>Try these next: <a href="../debt-payoff-calculator/">Debt Payoff Calculator</a>, <a href="../break-even-calculator/">Break-Even Calculator</a>, <a href="../roi-calculator/">ROI Calculator</a>, <a href="../profit-margin-calculator/">Profit Margin Calculator</a>.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>How do you convert hourly pay to an annual salary?</summary>
+        <p>Multiply the hourly rate by 40 hours per week and by 52 weeks per year. That is 2,080 hours per year. For example, $50 per hour x 40 hours x 52 weeks = $104,000 per year.</p>
+      </details>
+      <details>
+        <summary>How many working days are in a month?</summary>
+        <p>This converter uses 260 working days per year (5 days per week x 52 weeks), which works out to 260 / 12 = 21.67 working days per month. Monthly pay is the annual salary divided by 12.</p>
+      </details>
+      <details>
+        <summary>Does the converter include overtime?</summary>
+        <p>No. The converter assumes a standard 40-hour week at the same hourly rate. If you regularly work overtime at a higher rate, add that pay separately instead of folding it into the hourly rate.</p>
+      </details>
+      <details>
+        <summary>How is take-home pay calculated?</summary>
+        <p>Take-home pay is the gross amount minus a single flat tax rate you enter. For example, at a 20% rate, take-home pay is 80% of gross pay. Real paychecks use tax bands plus deductions, so this is a rough estimate, not a payslip figure.</p>
+      </details>
+      <details>
+        <summary>What if I work part time or a different number of hours?</summary>
+        <p>The converter assumes a full-time schedule of 40 hours per week. For part-time work, convert from your actual weekly hours instead: multiply your hourly rate by your usual weekly hours, then by 52 weeks for the annual figure.</p>
+      </details>
+    </div>
+
+    <!-- AdSense slot 2 (enable after approval): bottom of article -->
+    <!--
+    <div class="ad-slot">Advertisement</div>
+    -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong style="color:var(--ink)">KPICalc</strong> - free marketing calculators.</div>
+      <nav>
+        <a href="../">Tools</a>
+        <a href="../about/">About</a>
+        <a href="../privacy/">Privacy</a>
+      </nav>
+    </div>
+    <p class="disclaimer">KPICalc provides general educational tools only. Results are estimates for planning purposes and are not financial, investment or business advice.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('calcBtn');
+      function fmtMoney(n) {
+        return (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+      }
+      btn.addEventListener('click', function () {
+        var errorEl = document.getElementById('errorMsg');
+        errorEl.hidden = true;
+        var amount = parseFloat(document.getElementById('amount').value);
+        if (isNaN(amount) || amount <= 0) {
+          errorEl.textContent = 'Please enter a pay amount greater than 0.';
+          errorEl.hidden = false;
+          document.getElementById('results').hidden = true;
+          document.getElementById('takeHome').hidden = true;
+          document.getElementById('resultNote').hidden = true;
+          return;
+        }
+        var taxRaw = document.getElementById('tax').value;
+        var tax = parseFloat(taxRaw);
+        if (taxRaw !== '' && (isNaN(tax) || tax < 0 || tax > 100)) {
+          errorEl.textContent = 'The tax rate must be between 0 and 100.';
+          errorEl.hidden = false;
+          document.getElementById('results').hidden = true;
+          document.getElementById('takeHome').hidden = true;
+          document.getElementById('resultNote').hidden = true;
+          return;
+        }
+        var period = document.getElementById('period').value;
+        var annual;
+        if (period === 'hourly') annual = amount * 40 * 52;
+        else if (period === 'daily') annual = amount * 5 * 52;
+        else if (period === 'weekly') annual = amount * 52;
+        else if (period === 'monthly') annual = amount * 12;
+        else annual = amount;
+        var hourly = annual / 2080;
+        var daily = annual / 260;
+        var weekly = annual / 52;
+        var monthly = annual / 12;
+        document.getElementById('rHourly').textContent = fmtMoney(hourly);
+        document.getElementById('rDaily').textContent = fmtMoney(daily);
+        document.getElementById('rWeekly').textContent = fmtMoney(weekly);
+        document.getElementById('rMonthly').textContent = fmtMoney(monthly);
+        document.getElementById('rAnnual').textContent = fmtMoney(annual);
+        document.getElementById('results').hidden = false;
+        var note = document.getElementById('resultNote');
+        if (taxRaw !== '' && !isNaN(tax)) {
+          var factor = 1 - tax / 100;
+          document.getElementById('tHourly').textContent = fmtMoney(hourly * factor);
+          document.getElementById('tDaily').textContent = fmtMoney(daily * factor);
+          document.getElementById('tWeekly').textContent = fmtMoney(weekly * factor);
+          document.getElementById('tMonthly').textContent = fmtMoney(monthly * factor);
+          document.getElementById('tAnnual').textContent = fmtMoney(annual * factor);
+          document.getElementById('takeHome').hidden = false;
+          note.textContent = 'Take-home pay uses a flat ' + tax + '% tax rate. Assumes 40 hours per week, 5 days per week, 52 weeks per year and 21.67 working days per month.';
+        } else {
+          document.getElementById('takeHome').hidden = true;
+          note.textContent = 'Assumes 40 hours per week, 5 days per week, 52 weeks per year and 21.67 working days per month.';
+        }
+        note.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

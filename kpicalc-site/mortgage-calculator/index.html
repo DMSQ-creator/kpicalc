@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mortgage Payment Calculator - Monthly Payment and Total Interest | KPICalc</title>
+  <meta name="description" content="Free mortgage payment calculator: enter your loan amount, interest rate and term to get your monthly payment, total interest and total paid. Includes formula, worked example and FAQs.">
+  <link rel="stylesheet" href="../assets/css/style.css?v=5">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Mortgage Payment Calculator",
+    "url": "https://kpicalc.com/mortgage-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Calculate your monthly mortgage payment, total interest and total paid from your loan amount, interest rate, term and extra monthly payment."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is the monthly mortgage payment calculated?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The payment comes from the standard loan formula: M = P x r(1 + r)^n / ((1 + r)^n - 1), where P is the loan amount, r is the monthly interest rate (annual rate divided by 12), and n is the total number of monthly payments (years times 12). The formula gives a fixed monthly payment that pays the loan off in full by the end of the term." }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if I pay extra each month?",
+        "acceptedAnswer": { "@type": "Answer", "text": "An extra payment goes straight to principal, so the balance falls faster and later payments carry less interest. The loan ends sooner and the total interest falls. Even a small extra amount helps, because every dollar of principal repaid early stops earning interest for the rest of the loan." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this calculator include taxes and insurance?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. It covers principal and interest only. Property tax, home insurance and HOA fees are usually paid separately or through an escrow account, so add them to the monthly payment shown here to get your full monthly housing cost." }
+      },
+      {
+        "@type": "Question",
+        "name": "What if my interest rate is 0 percent?",
+        "acceptedAnswer": { "@type": "Answer", "text": "With a 0 percent rate there is no interest, so the monthly payment is simply the loan amount divided by the number of months. For example, a $120,000 loan over 10 years at 0 percent is $1,000 a month." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is total interest so high on a 30 year loan?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Because the balance stays high for many years, interest builds up month after month over 360 payments. On a long loan the total interest can be more than the amount borrowed. A shorter term or extra payments cut the total interest because the balance falls faster." }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4800945095334481"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="../">KPI<span>Calc</span></a>
+      <nav class="nav">
+        <a href="../">Tools</a>
+        <a href="../benchmarks/">Benchmarks</a>
+        <a href="../about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap-narrow article">
+    <p class="breadcrumb"><a href="../">Tools</a> &rsaquo; Mortgage Payment Calculator</p>
+    <h1>Mortgage Payment Calculator</h1>
+    <p class="lede">Enter your loan amount, rate and term. Instantly see your monthly payment, total interest and total paid.</p>
+
+    <section class="calc" aria-label="Mortgage payment calculator">
+      <div class="field">
+        <label for="loan">Loan amount <span class="hint">- how much you borrow</span></label>
+        <div class="input-prefix"><span>$</span><input id="loan" type="number" min="0" step="any" placeholder="300,000" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="rate">Annual interest rate <span class="hint">- percent per year</span></label>
+        <div class="input-prefix"><input id="rate" type="number" min="0" step="any" placeholder="6" inputmode="decimal"><span>%</span></div>
+      </div>
+      <div class="field">
+        <label for="years">Term <span class="hint">- years to repay the loan</span></label>
+        <input id="years" type="number" min="0" step="any" placeholder="30">
+      </div>
+      <div class="field">
+        <label for="extra">Extra monthly payment <span class="hint">- optional, goes to principal</span></label>
+        <div class="input-prefix"><span>$</span><input id="extra" type="number" min="0" step="any" placeholder="0" inputmode="decimal"></div>
+      </div>
+      <button class="btn" id="calcBtn">Calculate mortgage payment</button>
+      <p class="result-note" id="errorMsg" hidden style="color:#e5484d"></p>
+      <div class="results" id="results" hidden>
+        <div class="result-box"><div class="k">Monthly payment</div><div class="v" id="rMonthly">-</div></div>
+        <div class="result-box"><div class="k">Total interest</div><div class="v" id="rInterest">-</div></div>
+        <div class="result-box"><div class="k">Total paid</div><div class="v" id="rTotal">-</div></div>
+      </div>
+      <p class="result-note" id="resultNote" hidden></p>
+    </section>
+
+    <!-- AdSense slot 1 (enable after approval): in-article, below the tool -->
+    <!--
+    <div class="ad-slot">Advertisement</div>
+    -->
+
+    <h2>How a mortgage payment is calculated</h2>
+    <p>A mortgage payment has two parts: interest on the balance you still owe, and principal that reduces that balance. Early in the loan, most of each payment is interest, because the balance is at its largest. As the balance falls, the interest part shrinks and more of each payment goes to principal. The payment stays the same each month when the rate is fixed, so the split between interest and principal changes over the life of the loan.</p>
+    <div class="formula">M = P x r(1 + r)^n / ((1 + r)^n - 1)</div>
+    <p>In this formula, P is the loan amount, r is the monthly interest rate, and n is the total number of monthly payments. To get r, divide the annual rate by 12. To get n, multiply the term in years by 12. A 30 year loan at 6 percent a year has r equal to 0.005 and n equal to 360.</p>
+
+    <h2>Worked example</h2>
+    <p>Example: you borrow $300,000 at 6 percent annual interest for 30 years, with no extra payment. The monthly rate is 0.005 and the number of payments is 360. The formula gives a monthly payment of about $1,798.65. Over 360 payments you pay $647,514.57 in total, which includes $347,514.57 of interest. The interest is more than the amount borrowed, which is normal for a long loan at this rate: the balance stays high for many years, so interest builds up month after month.</p>
+
+    <h2>What extra payments do</h2>
+    <p>An extra monthly payment goes straight to principal, so the balance falls faster and later payments carry less interest. The loan then ends sooner, and the total interest falls. Even a small extra amount helps, because every dollar of principal you repay early stops earning interest for the rest of the loan. Use the extra payment field to test an amount you can keep up every month, and check how much it cuts from the total interest and the payoff date. Example: adding $200 a month to the loan above pays it off in 279 months instead of 360 and cuts total interest to about $256,341.13, a saving of about $91,173.44.</p>
+
+    <h2>Related calculators</h2>
+    <ul>
+      <li><a href="../compound-interest-calculator/">Compound Interest Calculator</a> - see how savings grow over time.</li>
+      <li><a href="../retirement-calculator/">Retirement Savings Calculator</a> - project a nest egg from monthly saving.</li>
+      <li><a href="../roi-calculator/">ROI Calculator</a> - check the return on an investment.</li>
+      <li><a href="../profit-margin-calculator/">Profit Margin Calculator</a> - work out margin on revenue and cost.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>How is the monthly mortgage payment calculated?</summary>
+        <p>The payment comes from the standard loan formula: M = P x r(1 + r)^n / ((1 + r)^n - 1), where P is the loan amount, r is the monthly interest rate (annual rate divided by 12), and n is the total number of monthly payments (years times 12). The formula gives a fixed monthly payment that pays the loan off in full by the end of the term.</p>
+      </details>
+      <details>
+        <summary>What happens if I pay extra each month?</summary>
+        <p>An extra payment goes straight to principal, so the balance falls faster and later payments carry less interest. The loan ends sooner and the total interest falls. Even a small extra amount helps, because every dollar of principal repaid early stops earning interest for the rest of the loan.</p>
+      </details>
+      <details>
+        <summary>Does this calculator include taxes and insurance?</summary>
+        <p>No. It covers principal and interest only. Property tax, home insurance and HOA fees are usually paid separately or through an escrow account, so add them to the monthly payment shown here to get your full monthly housing cost.</p>
+      </details>
+      <details>
+        <summary>What if my interest rate is 0 percent?</summary>
+        <p>With a 0 percent rate there is no interest, so the monthly payment is simply the loan amount divided by the number of months. For example, a $120,000 loan over 10 years at 0 percent is $1,000 a month.</p>
+      </details>
+      <details>
+        <summary>Why is total interest so high on a 30 year loan?</summary>
+        <p>Because the balance stays high for many years, interest builds up month after month over 360 payments. On a long loan the total interest can be more than the amount borrowed. A shorter term or extra payments cut the total interest because the balance falls faster.</p>
+      </details>
+    </div>
+
+    <!-- AdSense slot 2 (enable after approval): bottom of article -->
+    <!--
+    <div class="ad-slot">Advertisement</div>
+    -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong style="color:var(--ink)">KPICalc</strong> - free marketing calculators.</div>
+      <nav>
+        <a href="../">Tools</a>
+        <a href="../about/">About</a>
+        <a href="../privacy/">Privacy</a>
+      </nav>
+    </div>
+    <p class="disclaimer">KPICalc provides general educational tools only. Results are estimates for planning purposes and are not financial, investment or business advice.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('calcBtn');
+      var err = document.getElementById('errorMsg');
+      var note = document.getElementById('resultNote');
+      function fmtMoney(n) {
+        return '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function showError(msg) {
+        err.textContent = msg;
+        err.hidden = false;
+        document.getElementById('results').hidden = true;
+        note.hidden = true;
+      }
+      btn.addEventListener('click', function () {
+        var loan = parseFloat(document.getElementById('loan').value);
+        var rate = parseFloat(document.getElementById('rate').value);
+        var years = parseFloat(document.getElementById('years').value);
+        var extraRaw = document.getElementById('extra').value;
+        var extra = extraRaw === '' ? 0 : parseFloat(extraRaw);
+        if (isNaN(loan) || loan <= 0) { showError('Please enter a loan amount greater than 0.'); return; }
+        if (isNaN(rate) || rate < 0) { showError('Please enter an annual interest rate of 0 or more.'); return; }
+        if (isNaN(years) || years <= 0) { showError('Please enter a loan term in years greater than 0.'); return; }
+        if (isNaN(extra) || extra < 0) { showError('Please enter an extra monthly payment of 0 or more, or leave it blank.'); return; }
+        var r = rate / 100 / 12;
+        var n = Math.round(years * 12);
+        var base = r === 0 ? loan / n : loan * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+        var monthly = base + extra;
+        var balance = loan;
+        var totalInterest = 0;
+        var months = 0;
+        while (balance > 0.005 && months < 12000) {
+          var interest = balance * r;
+          var principalPaid = monthly - interest;
+          if (principalPaid <= 0) { showError('The monthly payment does not cover the interest. Please enter a higher extra payment or a lower rate.'); return; }
+          if (principalPaid > balance) { principalPaid = balance; }
+          balance -= principalPaid;
+          totalInterest += interest;
+          months++;
+        }
+        if (balance > 0.005) { showError('The loan could not be paid off with these inputs. Please check the term and rate.'); return; }
+        var totalPaid = loan + totalInterest;
+        err.hidden = true;
+        document.getElementById('rMonthly').textContent = fmtMoney(monthly);
+        document.getElementById('rInterest').textContent = fmtMoney(totalInterest);
+        document.getElementById('rTotal').textContent = fmtMoney(totalPaid);
+        document.getElementById('results').hidden = false;
+        if (extra > 0) {
+          var py = Math.floor(months / 12);
+          var pm = months % 12;
+          note.textContent = 'Base payment ' + fmtMoney(base) + ' before the extra payment. Paid off in ' + py + ' years ' + pm + ' months instead of ' + years + ' years.';
+        } else {
+          note.textContent = 'Principal and interest only. Taxes, insurance and fees are not included.';
+        }
+        note.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>
