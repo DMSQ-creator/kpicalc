@@ -98,7 +98,8 @@
         <input id="uContent" type="text" placeholder="hero-cta">
       </div>
       <button class="btn" id="calcBtn">Build URL</button>
-      <div class="results" id="results" hidden>
+            <p class="result-note" id="errorMsg" hidden style="color:#e5484d"></p>
+<div class="results" id="results" hidden>
         <div class="field">
           <label for="finalUrl">Your tagged URL <span class="hint">— copy and paste it into your ad, email or post</span></label>
           <input id="finalUrl" type="text" readonly>
@@ -189,6 +190,13 @@
   <script>
     (function () {
       var btn = document.getElementById('calcBtn');
+      var err = document.getElementById('errorMsg');
+      function showError(msg) {
+        err.textContent = msg;
+        err.hidden = false;
+        document.getElementById('results').hidden = true;
+        document.getElementById('resultNote').hidden = true;
+      }
       var copyBtn = document.getElementById('copyBtn');
       var note = document.getElementById('resultNote');
 
@@ -220,7 +228,7 @@
         var medium = document.getElementById('uMedium').value;
         var campaign = document.getElementById('uCampaign').value;
         if (!source.trim() || !medium.trim() || !campaign.trim()) {
-          alert('Please fill in utm_source, utm_medium and utm_campaign.');
+          showError('Please fill in utm_source, utm_medium and utm_campaign.');
           return;
         }
         var tags = {
@@ -232,10 +240,11 @@
         };
         var final = buildTaggedUrl(rawUrl, tags);
         if (final === null) {
-          alert('Please enter a valid page URL starting with http:// or https://');
+          showError('Please enter a valid page URL starting with http:// or https://');
           return;
         }
         document.getElementById('finalUrl').value = final;
+        err.hidden = true;
         document.getElementById('results').hidden = false;
         note.hidden = true;
         note.textContent = '';

@@ -86,7 +86,8 @@
         <input id="margin" type="number" min="0" max="100" step="any" placeholder="50" inputmode="decimal">
       </div>
       <button class="btn" id="calcBtn">Calculate ROAS</button>
-      <div class="results" id="results" hidden>
+            <p class="result-note" id="errorMsg" hidden style="color:#e5484d"></p>
+<div class="results" id="results" hidden>
         <div class="result-box"><div class="k">ROAS</div><div class="v" id="rRoas">–</div></div>
         <div class="result-box"><div class="k">Break-even ROAS</div><div class="v" id="rBe">–</div></div>
         <div class="result-box"><div class="k">Est. gross profit</div><div class="v" id="rProfit">–</div></div>
@@ -164,6 +165,13 @@
   <script>
     (function () {
       var btn = document.getElementById('calcBtn');
+      var err = document.getElementById('errorMsg');
+      function showError(msg) {
+        err.textContent = msg;
+        err.hidden = false;
+        document.getElementById('results').hidden = true;
+        document.getElementById('resultNote').hidden = true;
+      }
       function fmtMoney(n) {
         return (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
       }
@@ -177,7 +185,7 @@
         var revenue = parseFloat(document.getElementById('revenue').value);
         var marginPct = parseFloat(document.getElementById('margin').value);
         if (isNaN(spend) || isNaN(revenue) || spend <= 0) {
-          alert('Please enter a valid ad spend greater than 0, and the revenue it drove.');
+          showError('Please enter a valid ad spend greater than 0, and the revenue it drove.');
           return;
         }
         var roas = revenue / spend;
@@ -207,6 +215,7 @@
           rProfit.textContent = '–';
           note.hidden = true;
         }
+        err.hidden = true;
         document.getElementById('results').hidden = false;
       });
     })();

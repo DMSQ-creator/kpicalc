@@ -90,7 +90,8 @@
         <input id="c2" type="number" min="0" step="1" placeholder="120" inputmode="numeric">
       </div>
       <button class="btn" id="calcBtn">Check significance</button>
-      <div class="results" id="results" hidden>
+            <p class="result-note" id="errorMsg" hidden style="color:#e5484d"></p>
+<div class="results" id="results" hidden>
         <div class="result-box"><div class="k">Conversion rate A</div><div class="v" id="rP1">–</div></div>
         <div class="result-box"><div class="k">Conversion rate B</div><div class="v" id="rP2">–</div></div>
         <div class="result-box"><div class="k">Uplift</div><div class="v" id="rUplift">–</div></div>
@@ -169,6 +170,13 @@
   <script>
     (function () {
       var btn = document.getElementById('calcBtn');
+      var err = document.getElementById('errorMsg');
+      function showError(msg) {
+        err.textContent = msg;
+        err.hidden = false;
+        document.getElementById('results').hidden = true;
+        document.getElementById('resultNote').hidden = true;
+      }
       // Standard normal CDF via the error function (Abramowitz & Stegun 7.1.26)
       function erf(x) {
         var sign = x < 0 ? -1 : 1;
@@ -200,7 +208,7 @@
         if (isNaN(n1) || isNaN(c1) || isNaN(n2) || isNaN(c2) ||
             n1 <= 0 || n2 <= 0 || c1 < 0 || c2 < 0 ||
             c1 > n1 || c2 > n2) {
-          alert('Please enter valid numbers: visitors must be greater than 0, and conversions must be between 0 and the number of visitors for each variant.');
+          showError('Please enter valid numbers: visitors must be greater than 0, and conversions must be between 0 and the number of visitors for each variant.');
           return;
         }
         var p1 = c1 / n1;
@@ -244,6 +252,7 @@
         }
         note.textContent = notes.join(' ');
         note.hidden = notes.length === 0;
+        err.hidden = true;
         document.getElementById('results').hidden = false;
       });
     })();

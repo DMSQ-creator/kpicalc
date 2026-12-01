@@ -103,7 +103,8 @@
         </select>
       </div>
       <button class="btn" id="calcBtn">Compare my rates</button>
-      <div class="results" id="results" hidden>
+            <p class="result-note" id="errorMsg" hidden style="color:#e5484d"></p>
+<div class="results" id="results" hidden>
         <div class="result-box"><div class="k">Open rate vs benchmark</div><div class="v" id="rOpen">–</div></div>
         <div class="result-box"><div class="k">Click rate vs benchmark</div><div class="v" id="rClick">–</div></div>
         <div class="result-box"><div class="k">Verdict</div><div class="v" id="rVerdict">–</div></div>
@@ -194,6 +195,13 @@
   <script>
     (function () {
       var btn = document.getElementById('calcBtn');
+      var err = document.getElementById('errorMsg');
+      function showError(msg) {
+        err.textContent = msg;
+        err.hidden = false;
+        document.getElementById('results').hidden = true;
+        document.getElementById('resultNote').hidden = true;
+      }
       // MailerLite 2025 medians — verify against your own ESP data.
       var BENCHMARKS = {
         'SaaS': { open: 39.31, click: 1.15 },
@@ -216,7 +224,7 @@
         var click = parseFloat(document.getElementById('clickRate').value);
         var industry = document.getElementById('industry').value;
         if (isNaN(open) || isNaN(click) || open < 0 || open > 100 || click < 0 || click > 100) {
-          alert('Please enter valid open and click rates between 0 and 100%.');
+          showError('Please enter valid open and click rates between 0 and 100%.');
           return;
         }
         var bench = BENCHMARKS[industry] || BENCHMARKS['SaaS'];
@@ -245,6 +253,7 @@
         var resultNote = document.getElementById('resultNote');
         resultNote.textContent = note + ' Benchmarks are MailerLite 2025 medians — verify against your own ESP data.';
         resultNote.hidden = false;
+        err.hidden = true;
         document.getElementById('results').hidden = false;
       });
     })();

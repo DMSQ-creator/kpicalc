@@ -99,7 +99,8 @@
         </div>
       </div>
       <button class="btn" id="calcBtn">Calculate margin</button>
-      <div class="results" id="resultsA" hidden>
+            <p class="result-note" id="errorMsg" hidden style="color:#e5484d"></p>
+<div class="results" id="resultsA" hidden>
         <div class="result-box"><div class="k">Gross profit</div><div class="v" id="rProfitA">–</div></div>
         <div class="result-box"><div class="k">Margin</div><div class="v" id="rMarginA">–</div></div>
         <div class="result-box"><div class="k">Markup</div><div class="v" id="rMarkupA">–</div></div>
@@ -179,6 +180,14 @@
   <script>
     (function () {
       var btn = document.getElementById('calcBtn');
+      var err = document.getElementById('errorMsg');
+      function showError(msg) {
+        err.textContent = msg;
+        err.hidden = false;
+        document.getElementById('resultsA').hidden = true;
+        document.getElementById('resultsB').hidden = true;
+        document.getElementById('resultNote').hidden = true;
+      }
       var radios = document.getElementsByName('mode');
       var fieldsA = document.getElementById('fieldsA');
       var fieldsB = document.getElementById('fieldsB');
@@ -199,6 +208,7 @@
         resultsA.hidden = true;
         resultsB.hidden = true;
         note.hidden = true;
+        err.hidden = true;
       }
       for (var i = 0; i < radios.length; i++) {
         radios[i].addEventListener('change', onModeChange);
@@ -220,13 +230,14 @@
         var price = parseFloat(document.getElementById('price').value);
         var cost = parseFloat(document.getElementById('costA').value);
         if (isNaN(price) || isNaN(cost) || price <= 0 || cost < 0) {
-          alert('Please enter a valid selling price greater than 0, and a cost of 0 or more.');
+          showError('Please enter a valid selling price greater than 0, and a cost of 0 or more.');
           return;
         }
         if (cost >= price) {
-          alert('Your cost is not below your selling price — that is a loss, not a margin. Please enter a cost lower than the price.');
+          showError('Your cost is not below your selling price — that is a loss, not a margin. Please enter a cost lower than the price.');
           return;
         }
+        err.hidden = true;
         var profit = price - cost;
         var margin = profit / price * 100;
         var rProfit = document.getElementById('rProfitA');
@@ -245,13 +256,14 @@
         var cost = parseFloat(document.getElementById('costB').value);
         var mPct = parseFloat(document.getElementById('marginTarget').value);
         if (isNaN(cost) || cost < 0) {
-          alert('Please enter a valid cost of 0 or more.');
+          showError('Please enter a valid cost of 0 or more.');
           return;
         }
         if (isNaN(mPct) || mPct <= 0 || mPct >= 100) {
-          alert('Desired margin must be strictly between 0 and 100 (a 100% margin is impossible).');
+          showError('Desired margin must be strictly between 0 and 100 (a 100% margin is impossible).');
           return;
         }
+        err.hidden = true;
         var m = mPct / 100;
         var price = cost / (1 - m);
         var profit = price - cost;

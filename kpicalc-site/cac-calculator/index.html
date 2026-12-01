@@ -86,7 +86,8 @@
         <div class="input-prefix"><span>$</span><input id="profit" type="number" min="0" step="any" placeholder="30" inputmode="decimal"></div>
       </div>
       <button class="btn" id="calcBtn">Calculate CAC</button>
-      <div class="results" id="results" hidden>
+            <p class="result-note" id="errorMsg" hidden style="color:#e5484d"></p>
+<div class="results" id="results" hidden>
         <div class="result-box"><div class="k">CAC</div><div class="v" id="rCac">–</div></div>
         <div class="result-box"><div class="k">Payback period</div><div class="v" id="rPayback">–</div></div>
       </div>
@@ -169,6 +170,13 @@
   <script>
     (function () {
       var btn = document.getElementById('calcBtn');
+      var err = document.getElementById('errorMsg');
+      function showError(msg) {
+        err.textContent = msg;
+        err.hidden = false;
+        document.getElementById('results').hidden = true;
+        document.getElementById('resultNote').hidden = true;
+      }
       function fmtMoney(n) {
         return (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
@@ -178,11 +186,11 @@
         var profitRaw = document.getElementById('profit').value.trim();
         var profit = profitRaw === '' ? NaN : parseFloat(profitRaw);
         if (isNaN(spend) || isNaN(customers) || spend < 0 || customers <= 0) {
-          alert('Please enter a valid sales & marketing spend of 0 or more, and a number of new customers greater than 0.');
+          showError('Please enter a valid sales & marketing spend of 0 or more, and a number of new customers greater than 0.');
           return;
         }
         if (profitRaw !== '' && (isNaN(profit) || profit <= 0)) {
-          alert('If you enter monthly gross profit per customer, it must be greater than 0.');
+          showError('If you enter monthly gross profit per customer, it must be greater than 0.');
           return;
         }
         var cac = spend / customers;
@@ -206,6 +214,7 @@
           rPayback.textContent = '–';
           note.hidden = true;
         }
+        err.hidden = true;
         document.getElementById('results').hidden = false;
       });
     })();

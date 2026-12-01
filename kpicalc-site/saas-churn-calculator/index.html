@@ -100,7 +100,8 @@
         <div class="input-prefix"><span>$</span><input id="mEnd" type="number" min="0" step="any" placeholder="52,000" inputmode="decimal"></div>
       </div>
       <button class="btn" id="calcBtn">Calculate Churn</button>
-      <div class="results" id="results" hidden>
+            <p class="result-note" id="errorMsg" hidden style="color:#e5484d"></p>
+<div class="results" id="results" hidden>
         <div class="result-box"><div class="k">Logo churn</div><div class="v" id="rLogo">–</div></div>
         <div class="result-box"><div class="k">Revenue churn</div><div class="v" id="rRev">–</div></div>
         <div class="result-box"><div class="k">Net MRR change</div><div class="v" id="rNet">–</div></div>
@@ -177,6 +178,13 @@
   <script>
     (function () {
       var btn = document.getElementById('calcBtn');
+      var err = document.getElementById('errorMsg');
+      function showError(msg) {
+        err.textContent = msg;
+        err.hidden = false;
+        document.getElementById('results').hidden = true;
+        document.getElementById('resultNote').hidden = true;
+      }
       function fmtMoney(n) {
         var sign = n < 0 ? '−$' : (n > 0 ? '+$' : '$');
         return sign + Math.abs(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -198,23 +206,23 @@
         var mNew = parseFloat(document.getElementById('mNew').value);
         var mEnd = parseFloat(document.getElementById('mEnd').value);
         if ([cStart, cNew, cEnd, mStart, mNew, mEnd].some(isNaN)) {
-          alert('Please fill in all fields with valid non-negative numbers.');
+          showError('Please fill in all fields with valid non-negative numbers.');
           return;
         }
         if (!Number.isInteger(cStart) || !Number.isInteger(cNew) || !Number.isInteger(cEnd)) {
-          alert('Customer counts must be whole numbers.');
+          showError('Customer counts must be whole numbers.');
           return;
         }
         if (cStart < 0 || cNew < 0 || cEnd < 0 || mStart < 0 || mNew < 0 || mEnd < 0) {
-          alert('All values must be zero or greater.');
+          showError('All values must be zero or greater.');
           return;
         }
         if (cEnd > cStart + cNew) {
-          alert('Customers at end of month cannot exceed customers at start plus new customers. Please check your numbers.');
+          showError('Customers at end of month cannot exceed customers at start plus new customers. Please check your numbers.');
           return;
         }
         if (mEnd > mStart + mNew) {
-          alert('MRR at end of month cannot exceed MRR at start plus new MRR. Please check your numbers.');
+          showError('MRR at end of month cannot exceed MRR at start plus new MRR. Please check your numbers.');
           return;
         }
         var lostC = cStart + cNew - cEnd;
@@ -246,6 +254,7 @@
         note.textContent = 'Lost ' + lostC + ' customers and ' + fmtMoney(lostM) +
           ' of MRR this month; net MRR change ' + fmtMoney(netM) + '.';
         note.hidden = false;
+        err.hidden = true;
         document.getElementById('results').hidden = false;
       });
     })();

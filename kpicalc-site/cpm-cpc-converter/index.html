@@ -86,7 +86,8 @@
         <div class="input-prefix"><span>%</span><input id="ctr" type="number" min="0" step="any" placeholder="1.5" inputmode="decimal"></div>
       </div>
       <button class="btn" id="calcBtn">Calculate the third</button>
-      <div class="results" id="results" hidden>
+            <p class="result-note" id="errorMsg" hidden style="color:#e5484d"></p>
+<div class="results" id="results" hidden>
         <div class="result-box"><div class="k" id="kCpm">CPM</div><div class="v" id="rCpm">–</div></div>
         <div class="result-box"><div class="k" id="kCpc">CPC</div><div class="v" id="rCpc">–</div></div>
         <div class="result-box"><div class="k" id="kCtr">CTR</div><div class="v" id="rCtr">–</div></div>
@@ -163,6 +164,13 @@
   <script>
     (function () {
       var btn = document.getElementById('calcBtn');
+      var err = document.getElementById('errorMsg');
+      function showError(msg) {
+        err.textContent = msg;
+        err.hidden = false;
+        document.getElementById('results').hidden = true;
+        document.getElementById('resultNote').hidden = true;
+      }
       function fmtMoney(n) {
         return (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
@@ -175,7 +183,7 @@
         var okCtr = !isNaN(ctrPct) && ctrPct > 0;
         var filled = (okCpm ? 1 : 0) + (okCpc ? 1 : 0) + (okCtr ? 1 : 0);
         if (filled !== 2) {
-          alert('Please enter exactly two of the three values (CPM, CPC, CTR) — each a number greater than 0 — and leave the third blank.');
+          showError('Please enter exactly two of the three values (CPM, CPC, CTR) — each a number greater than 0 — and leave the third blank.');
           return;
         }
         // All supplied divisors are > 0, so no divide-by-zero is possible here.
@@ -211,6 +219,7 @@
         note.textContent = 'Calculated from your two inputs: ' + computed +
           ' was computed; the other two are the values you entered.';
         note.hidden = false;
+        err.hidden = true;
         document.getElementById('results').hidden = false;
       });
     })();

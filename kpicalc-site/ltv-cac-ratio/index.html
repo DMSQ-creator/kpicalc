@@ -90,7 +90,8 @@
         <div class="input-prefix"><span>$</span><input id="cac" type="number" min="0" step="any" placeholder="2000" inputmode="decimal"></div>
       </div>
       <button class="btn" id="calcBtn">Calculate LTV:CAC</button>
-      <div class="results" id="results" hidden>
+            <p class="result-note" id="errorMsg" hidden style="color:#e5484d"></p>
+<div class="results" id="results" hidden>
         <div class="result-box"><div class="k">LTV</div><div class="v" id="rLtv">–</div></div>
         <div class="result-box"><div class="k">LTV:CAC ratio</div><div class="v" id="rRatio">–</div></div>
         <div class="result-box"><div class="k">Verdict</div><div class="v" id="rVerdict">–</div></div>
@@ -164,6 +165,13 @@
   <script>
     (function () {
       var btn = document.getElementById('calcBtn');
+      var err = document.getElementById('errorMsg');
+      function showError(msg) {
+        err.textContent = msg;
+        err.hidden = false;
+        document.getElementById('results').hidden = true;
+        document.getElementById('resultNote').hidden = true;
+      }
       function fmtMoney(n) {
         return (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
       }
@@ -180,7 +188,7 @@
         if (isNaN(arpa) || isNaN(marginPct) || isNaN(churnPct) || isNaN(cac) ||
             arpa <= 0 || marginPct <= 0 || marginPct > 100 ||
             churnPct <= 0 || churnPct > 100 || cac <= 0) {
-          alert('Please enter valid numbers: ARPA and CAC greater than 0, and gross margin and monthly churn each between 0 (exclusive) and 100 (inclusive).');
+          showError('Please enter valid numbers: ARPA and CAC greater than 0, and gross margin and monthly churn each between 0 (exclusive) and 100 (inclusive).');
           return;
         }
         var ltv = arpa * (marginPct / 100) / (churnPct / 100);
@@ -215,6 +223,7 @@
         note.textContent = 'Verdict: ' + verdict + '. Each customer is worth ' + fmtMoney(ltv) +
           ' over their lifetime versus a ' + fmtMoney(cac) + ' acquisition cost.';
         note.hidden = false;
+        err.hidden = true;
         document.getElementById('results').hidden = false;
       });
     })();

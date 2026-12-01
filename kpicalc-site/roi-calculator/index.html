@@ -86,6 +86,7 @@
         <input id="years" type="number" min="0" step="any" placeholder="1">
       </div>
       <button class="btn" id="calcBtn">Calculate ROI</button>
+      <p class="result-note" id="errorMsg" hidden style="color:#e5484d"></p>
       <div class="results" id="results" hidden>
         <div class="result-box"><div class="k">ROI</div><div class="v" id="rRoi">–</div></div>
         <div class="result-box"><div class="k">Net profit</div><div class="v" id="rProfit">–</div></div>
@@ -172,10 +173,15 @@
         var inv = parseFloat(document.getElementById('investment').value);
         var ret = parseFloat(document.getElementById('ret').value);
         var yrs = parseFloat(document.getElementById('years').value);
+        var err = document.getElementById('errorMsg');
         if (isNaN(inv) || isNaN(ret) || inv <= 0) {
-          alert('Please enter a valid investment amount greater than 0, and your total return.');
+          err.textContent = 'Please enter a valid investment amount greater than 0, and your total return.';
+          err.hidden = false;
+          document.getElementById('results').hidden = true;
+          document.getElementById('resultNote').hidden = true;
           return;
         }
+        err.hidden = true;
         var profit = ret - inv;
         var roi = profit / inv;
         var rRoi = document.getElementById('rRoi');
